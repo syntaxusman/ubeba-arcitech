@@ -35,7 +35,7 @@ const form = $("[data-buy]");
 const qty = $("#qty");
 const err = $("#qty-error");
 
-// The pack comes from the link, so each pack can be shared: shop.html?pack=200g
+// The pack comes from the link, so each pack can be shared: /shop?pack=200g
 const fromUrl = new URLSearchParams(location.search).get("pack");
 if (store.pack(fromUrl)) form.querySelector(`input[value="${fromUrl}"]`).checked = true;
 

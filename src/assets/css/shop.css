@@ -67,7 +67,6 @@
   .gallery { grid-column: 1 / 7; position: sticky; top: 6rem; }
   .buy { grid-column: 8 / 13; }
   .pr-grid { grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
-  .pr-grid .rcard:nth-child(2) { margin-top: var(--s7); }
   .sticky-buy { display: none !important; }
 }
 .pr-grid .rphoto { aspect-ratio: 4 / 3; }

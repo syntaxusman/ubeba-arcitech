@@ -1,0 +1,12 @@
+node_modules
+site
+shots
+prototype/*
+!prototype/fonts
+docs
+tests
+.git
+.claude
+*.log
+Dockerfile
+.dockerignore

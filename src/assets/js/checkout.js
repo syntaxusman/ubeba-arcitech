@@ -13,7 +13,7 @@ function summary() {
   const c = store.priceCart();
   const box = $("[data-summary]");
   if (!c.lines.length) {
-    box.innerHTML = `<div class="empty">${ui.art("slice-d", "art empty-art")}<p>Your cart is empty.</p><a class="btn btn-ube" href="shop.html">Shop ube powder</a></div>`;
+    box.innerHTML = `<div class="empty">${ui.art("slice-d", "art empty-art")}<p>Your cart is empty.</p><a class="btn btn-ube" href="/shop">Shop ube powder</a></div>`;
     $("[data-place]").disabled = true;
     return c;
   }
@@ -55,7 +55,7 @@ form.addEventListener("submit", (e) => {
       summary();
       return;
     }
-    location.href = `order.html?id=${res.order.id}`;
+    location.href = `/order?id=${res.order.id}`;
   }, 700);
 });
 

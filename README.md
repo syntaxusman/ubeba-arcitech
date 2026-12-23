@@ -29,19 +29,19 @@ All invented; every email uses `example.com`. The login page has buttons that fi
 | bakery@example.com | demo-pending | Trade applicant still waiting (Rise & Crumb Bakery): no prices shown |
 | home@example.com | demo-home | Ordinary customer with past orders |
 
-Owner view: footer link **Owner view**, or `/admin.html`. It needs no login in the demo.
+Owner view: footer link **Owner view**, or `/admin`. It needs no login in the demo.
 
 ## Pages
 
 | Page | File |
 | --- | --- |
-| Homepage | `index.html` |
-| Product (100g, 200g, 300g; `?pack=200g` links straight to a pack) | `shop.html` |
-| Checkout, order confirmation | `checkout.html`, `order.html` |
-| Account and login | `account.html` |
-| Wholesale: application, waiting screen, calculator | `wholesale.html` |
-| Recipes list and recipe | `recipes.html`, `recipe.html?r=ube-latte` |
-| Owner view, PDF invoice | `admin.html`, `invoice.html?id=1042` |
+| Homepage | `/` |
+| Product (100g, 200g, 300g; `?pack=200g` links straight to a pack) | `/shop` |
+| Checkout, order confirmation | `/checkout`, `/order` |
+| Account and login | `/account` |
+| Wholesale: application, waiting screen, calculator | `/wholesale` |
+| Recipes list and recipe | `/recipes`, `/recipe?r=ube-latte` |
+| Owner view, PDF invoice | `/admin`, `/invoice?id=1042` |
 
 ## Tests
 
@@ -72,3 +72,37 @@ Results and proof are in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md).
 
 More: [docs/HANDOVER.md](docs/HANDOVER.md) (dependencies, licences, staging steps, what the backend build needs),
 [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) (owner video script), [docs/DECISIONS.md](docs/DECISIONS.md) (choices made without the client).
+
+## Addresses
+
+Pages have no `.html` in their address (`/shop`, `/recipes`). The server serves `shop.html` for `/shop`,
+and an old `/shop.html` link gets a permanent redirect to `/shop`, query string kept.
+
+## Run in Docker
+
+```sh
+docker build -t ubeba-demo .
+docker run --rm -p 8080:8080 ubeba-demo                           # local try-out only
+docker run --rm -p 8080:8080 -e BASIC_AUTH=demo:choose-one ubeba-demo   # with a password
+```
+
+The image listens on `0.0.0.0:8080` inside the container. Settings, all optional:
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PORT` | `8080` | Port inside the container |
+| `HOST` | `0.0.0.0` in the image | Address to listen on |
+| `BASIC_AUTH` | not set | `user:password`; when set, every page asks for it |
+
+`/healthz` answers `ok` (no password needed) for health checks. Every response carries
+`X-Robots-Tag: noindex, nofollow`.
+
+### Coolify
+
+1. New resource, from the Git repository, build pack **Dockerfile**.
+2. **Ports Exposes**: `8080`. Leave **Ports Mappings** empty: Coolify's proxy routes the domain to the
+   container over its network, so no host port is opened.
+3. Domain: the staging address, with `https://` so Coolify issues a certificate.
+4. Environment variable `BASIC_AUTH=user:password` to keep staging behind a password.
+5. Health check path `/healthz`, port `8080` (the image also has its own `HEALTHCHECK`).
+

@@ -7,13 +7,13 @@ const id = Number(new URLSearchParams(location.search).get("id"));
 const o = store.state().orders.find((x) => x.id === id);
 const box = document.querySelector("[data-invoice]");
 if (!o) {
-  box.innerHTML = `<h1>Invoice not found</h1><p>This order is not in this browser tab's demo data. <a href="admin.html#orders">Back to orders</a></p>`;
+  box.innerHTML = `<h1>Invoice not found</h1><p>This order is not in this browser tab's demo data. <a href="/admin#orders">Back to orders</a></p>`;
 } else {
   document.title = `Invoice ${o.id} · Ubeba`;
   const label = (l) => (l.kind === "trade" ? `Ube powder, trade, 100g units (${l.discount}% off)` : `Ube powder, ${l.pack} pack`);
   const qty = (l) => (l.kind === "trade" ? l.units : l.qty);
   box.innerHTML = `
-    <div class="inv-bar no-print"><a href="admin.html#orders/${o.id}">Back to order</a><button class="btn btn-ube" type="button" onclick="print()">Save as PDF</button></div>
+    <div class="inv-bar no-print"><a href="/admin#orders/${o.id}">Back to order</a><button class="btn btn-ube" type="button" onclick="print()">Save as PDF</button></div>
     <header class="inv-head">
       <div><img class="inv-logo" src="assets/img/logo-192.png" width="96" height="96" alt="Ubeba"><p>Ubeba<br><span data-approval="client">Company name, address and VAT number to confirm</span><br>hello@ubeba.co.uk</p></div>
       <div class="inv-title"><h1>Invoice</h1><p>Invoice no. INV-${o.id}<br>Order #${o.id}<br>Date ${new Date(o.created).toLocaleDateString("en-GB")}</p></div>

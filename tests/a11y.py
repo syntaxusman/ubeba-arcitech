@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 sys.stdout.reconfigure(encoding="utf-8")
 AXE = (ROOT / "node_modules" / "axe-core" / "axe.min.js").read_text(encoding="utf-8")
-PAGES = ["index.html", "shop.html", "checkout.html", "account.html", "wholesale.html", "recipes.html", "recipe.html?r=ube-latte", "recipe.html?r=brownies", "admin.html#products", "admin.html#orders/1042", "admin.html#trade", "admin.html#tiers", "admin.html#recipes", "invoice.html?id=1042", "order.html?id=1042", "nope"]
+PAGES = ["index", "shop", "checkout", "account", "wholesale", "recipes", "recipe?r=ube-latte", "recipe?r=brownies", "admin#products", "admin#orders/1042", "admin#trade", "admin#tiers", "admin#recipes", "invoice?id=1042", "order?id=1042", "nope"]
 srv = subprocess.Popen(["node", str(ROOT / "tools" / "serve.mjs"), "8792"], stdout=subprocess.DEVNULL)
 time.sleep(0.8)
 total = 0
@@ -19,11 +19,11 @@ try:
         for w in (390, 1440):
             ctx = b.new_context(viewport={"width": w, "height": 900}, reduced_motion="reduce")
             pg = ctx.new_page()
-            for path in PAGES + ["wholesale.html#trade"]:
-                if path == "wholesale.html#trade":  # calculator view for an approved buyer
-                    pg.goto("http://127.0.0.1:8792/account.html")
+            for path in PAGES + ["wholesale#trade"]:
+                if path == "wholesale#trade":  # calculator view for an approved buyer
+                    pg.goto("http://127.0.0.1:8792/account")
                     pg.fill("#li-email", "cafe@example.com"); pg.fill("#li-pass", "demo-trade"); pg.click(".login button[type=submit]")
-                    pg.wait_for_url("**/wholesale.html")
+                    pg.wait_for_url("**/wholesale")
                 else:
                     pg.goto(f"http://127.0.0.1:8792/{path}")
                 pg.wait_for_timeout(300)

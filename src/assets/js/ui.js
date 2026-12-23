@@ -13,9 +13,9 @@ export const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export function photo(name, alt, { sizes = "(min-width: 60rem) 40vw, 90vw", cls = "", eager = false, label = "" } = {}) {
   const im = name && IMAGES[name];
   if (!im) return `<div class="photo ${cls}"><span>${escHtml(label || alt || "")}</span></div>`;
-  const set = im.w.map((w) => `assets/img/${name}-${w}.webp ${w}w`).join(", ");
+  const set = im.w.map((w) => `/assets/img/${name}-${w}.webp ${w}w`).join(", ");
   const [w, h] = im.ratio;
-  return `<img class="${cls}" src="assets/img/${name}-${im.w[im.w.length - 1]}.webp" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${escHtml(alt || "")}"${im.pos ? ` style="object-position:${im.pos}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  return `<img class="${cls}" src="/assets/img/${name}-${im.w[im.w.length - 1]}.webp" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${escHtml(alt || "")}"${im.pos ? ` style="object-position:${im.pos}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -84,7 +84,7 @@ function header() {
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  const here = location.pathname.split("/").pop() || "index.html";
+  const here = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
   $$(".nav a, .menu-panel a").forEach((a) => { if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page"); });
 
   const btn = $(".menu-btn");
@@ -139,7 +139,7 @@ export function renderCart() {
   const body = $("#cart .cart-body");
   if (!body) return;
   if (!c.lines.length) {
-    body.innerHTML = `<div class="cart-empty">${art("slice-d", "art cart-empty-art")}<p>Your cart is empty.</p><a class="btn btn-ube" href="shop.html">Shop ube powder</a></div>`;
+    body.innerHTML = `<div class="cart-empty">${art("slice-d", "art cart-empty-art")}<p>Your cart is empty.</p><a class="btn btn-ube" href="/shop">Shop ube powder</a></div>`;
     $("#cart .cart-foot").hidden = true;
     return;
   }

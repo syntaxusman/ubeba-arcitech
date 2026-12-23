@@ -25,3 +25,6 @@ Scope changed on 23 Dec 2026: the user asked for every stage, front end only, wi
 - 2026-12-23: Review round after user feedback: real logo and photos from the live site, homepage rebuilt around them,
   face-like marks removed from the ube drawings, 1216px content width with wider margins, recipe grid fixed,
   scroll glitches fixed (header height, story pin). New check: `tests/scroll.py`.
+- 2026-12-24: Clean addresses (no `.html`; old links redirect). 100g pack photo shows the whole pouch. Staggered recipe
+  tiles on shop and recipes aligned; wholesale photo square on phones. Dockerfile for Coolify (port 8080 exposed, not mapped),
+  optional `BASIC_AUTH`, `/healthz`.

@@ -14,7 +14,7 @@ try:
         b = p.chromium.launch()
         for name, vp, mobile in (("desktop 1440 (Lenis)", {"width": 1440, "height": 900}, False), ("phone 390", {"width": 390, "height": 844}, True)):
             ctx = b.new_context(viewport=vp, is_mobile=mobile, has_touch=mobile); pg = ctx.new_page()
-            pg.goto("http://127.0.0.1:8791/index.html"); pg.wait_for_timeout(1500)
+            pg.goto("http://127.0.0.1:8791/"); pg.wait_for_timeout(1500)
             pg.mouse.move(vp["width"] / 2, vp["height"] / 2)
             pg.evaluate(REC)
             end = pg.evaluate("document.documentElement.scrollHeight - innerHeight")
@@ -32,8 +32,8 @@ try:
             if back[:3]: print("   backwards at", back[:3])
             # anchor: header "Our story" link lands on the story
             if not mobile:
-                pg.goto("http://127.0.0.1:8791/index.html"); pg.wait_for_timeout(1500)
-                pg.click('.nav a[href="index.html#story"]'); pg.wait_for_timeout(1800)
+                pg.goto("http://127.0.0.1:8791/"); pg.wait_for_timeout(1500)
+                pg.click('.nav a[href="/#story"]'); pg.wait_for_timeout(1800)
                 top = pg.evaluate("Math.round(document.querySelector('#story').getBoundingClientRect().top)")
                 ok2 = abs(top) <= 100; bad += 0 if ok2 else 1
                 print(f"{'PASS' if ok2 else 'FAIL'} 'Our story' link lands on the story (top {top}px)")

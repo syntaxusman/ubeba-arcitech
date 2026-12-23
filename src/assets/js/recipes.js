@@ -18,7 +18,7 @@ function apply(filter, push) {
   grid.innerHTML = list.length ? list.map((r0, i) => {
     const r = recipeWithEdits(r0);
     return `
-    <a class="rtile rtile-${i === 0 ? "lead" : "n" + (i % 4)}" href="recipe.html?r=${r.slug}">
+    <a class="rtile rtile-${i === 0 ? "lead" : "n" + (i % 4)}" href="/recipe?r=${r.slug}">
       ${r.photoData ? `<img class="rtile-img" src="${r.photoData}" alt="">` : ui.photo(r.img, "", { cls: "rtile-img", sizes: i === 0 ? "(min-width: 60rem) 50vw, 90vw" : "(min-width: 60rem) 25vw, 50vw", label: r.photo })}
       <div class="rtile-copy">
         <h2>${esc(r.title)}</h2>

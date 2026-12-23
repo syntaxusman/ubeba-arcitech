@@ -42,3 +42,9 @@ Each entry: what, why, how to undo. Items marked **client** need her sign-off be
     Powder: three labelled steps, harvested, sliced and dried, milled, each appearing in order.
     Kitchen: the latte photo with a drawn spoon tipping in.
 21. **Wider layout** (user feedback): content width 1472px, side margins 16px on phones up to 48px on desktop.
+22. **Clean addresses** (user request): `/shop` not `/shop.html`; `.html` addresses redirect with 301. WordPress gives
+    the same shape later through permalinks.
+23. **Portrait pack photo in a wide tile**: shown whole (contain) over a blurred copy of itself, so the pouch is never cut.
+24. **No staggered tiles**: the offset recipe tiles read as a layout fault; tiles now align on one baseline.
+25. **Container for staging**: Node serves the static build; password via `BASIC_AUTH`, noindex header on every response.
+    Building and testing the image locally only; deploying waits for the owner's go-ahead.

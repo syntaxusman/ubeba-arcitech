@@ -10,7 +10,7 @@
 | Trade accounts | Application form, waiting screen, approve/decline in the owner view | `ubeba-trade` plugin: account role, approval screen, emails |
 | Trade tiers | Edited in the owner view; **also visible in public JS** | Stored as a WordPress option, used only on the server; prices sent only to approved accounts |
 | Recipes, scaling | `data.js`, `recipe-data.js` | `ubeba-recipes` plugin: recipe post type, ingredient fields, same scaling rules |
-| Owner view | `admin.html`, a stand-in | WordPress shop manager screens |
+| Owner view | `/admin`, a stand-in | WordPress shop manager screens |
 | Emails | Listed in the owner view's Emails tab | Sent by WooCommerce and the plugin |
 | Invoice | Print page; the browser saves the PDF | PDF invoice plugin attaches it to the order |
 

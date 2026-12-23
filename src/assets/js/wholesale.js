@@ -36,7 +36,7 @@ function applyForm() {
         <div class="field"><label for="ap-volume">Expected monthly volume</label><select id="ap-volume" name="volume"><option value="">Choose one</option><option>1 to 9 units</option><option>10 to 24 units</option><option>25 to 49 units</option><option>50 units or more</option></select><p class="hint">One unit is one 100g pouch.</p><p class="field-error" data-err="volume"></p></div>
         <div class="field"><label for="ap-vat">VAT number <span class="hint">(if you have one)</span></label><input id="ap-vat" name="vat" type="text"><p class="field-error" data-err="vat"></p></div>
         <button class="btn btn-ube" type="submit">Send application</button>
-        <p class="hint">Already approved? <a href="account.html">Log in</a>.</p>
+        <p class="hint">Already approved? <a href="/account">Log in</a>.</p>
       </form>
     </div>`;
   const f = $("[data-apply]");
@@ -71,7 +71,7 @@ function waiting(u, justSent = false) {
       <h2 tabindex="-1" data-focus>${justSent ? "Thank you. Your application is in." : "Your application is waiting for approval."}</h2>
       <p>${esc(u.business || "Your business")} · ${esc(u.email)}</p>
       <p>We read every application by hand. When it is approved, we email you a link to set your password, and your trade prices appear on this page.${justSent ? " We have also sent you an email to confirm we have it." : ""}</p>
-      <p class="notice"><strong>Demo:</strong> open the <a href="admin.html#trade">owner view</a> to approve it, then come back here.</p>
+      <p class="notice"><strong>Demo:</strong> open the <a href="/admin#trade">owner view</a> to approve it, then come back here.</p>
       <button class="link-btn" type="button" data-logout>Log out</button>
     </div>`;
   $("[data-logout]").addEventListener("click", () => { store.logout(); render(); });

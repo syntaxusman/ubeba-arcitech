@@ -42,7 +42,7 @@ function products() {
         <p class="hint">Count single 100g pouches. A 300g sale takes three.</p>
         <p class="field-error" data-err="stock"></p>
       </div>
-      <div class="adm-actions"><button class="btn btn-ube" type="submit">Save changes</button><a class="text-link" href="shop.html">View on site</a></div>
+      <div class="adm-actions"><button class="btn btn-ube" type="submit">Save changes</button><a class="text-link" href="/shop">View on site</a></div>
       <p class="saved" data-saved role="status"></p>
     </form>`;
   const f = $("[data-prod]");
@@ -100,7 +100,7 @@ function orderDetail(o) {
       </div>
     </div>
     <div class="adm-actions">
-      <a class="btn btn-ube" href="invoice.html?id=${o.id}">Create PDF invoice</a>
+      <a class="btn btn-ube" href="/invoice?id=${o.id}">Create PDF invoice</a>
       ${o.status === "Processing" ? `<button class="btn btn-line" type="button" data-complete>Mark as completed</button>` : ""}
       ${o.status !== "Refunded" ? `<button class="btn btn-line" type="button" data-refund>Refund order</button>` : ""}
     </div>
@@ -249,7 +249,7 @@ function recipes() {
         <p class="field-error" data-err="photo"></p>
         ${r.photoData ? `<button type="button" class="link-btn" data-rmphoto>Remove photo</button>` : ""}
       </div>
-      <div class="adm-actions"><button class="btn btn-ube" type="submit">Save recipe</button><a class="text-link" href="recipe.html?r=ube-latte">View recipe</a></div>
+      <div class="adm-actions"><button class="btn btn-ube" type="submit">Save recipe</button><a class="text-link" href="/recipe?r=ube-latte">View recipe</a></div>
       <p class="saved" data-saved role="status"></p>
     </form>`;
   const f = $("[data-rform]");

@@ -17,7 +17,7 @@ function render() {
           <div class="field"><label for="li-pass">Password</label><input id="li-pass" name="password" type="password" autocomplete="current-password" required></div>
           <p class="field-error" data-err role="alert"></p>
           <button class="btn btn-ube" type="submit">Log in</button>
-          <p class="hint">New trade buyer? <a href="wholesale.html">Apply for a trade account</a>.</p>
+          <p class="hint">New trade buyer? <a href="/wholesale">Apply for a trade account</a>.</p>
         </form>
         <aside class="demo-accounts">
           <h2>Demo accounts</h2>
@@ -34,7 +34,7 @@ function render() {
       e.preventDefault();
       const res = store.login(f.email.value, f.password.value);
       if (!res.ok) { $("[data-err]", f).textContent = res.error; f.email.setAttribute("aria-invalid", "true"); return; }
-      if (res.user.role === "trade" || res.user.role === "pending") location.href = "wholesale.html";
+      if (res.user.role === "trade" || res.user.role === "pending") location.href = "/wholesale";
       else render();
     });
     return;
@@ -44,9 +44,9 @@ function render() {
   box.innerHTML = `
     <h1>Hello, ${esc(u.name.split(" ")[0])}.</h1>
     <p class="acct-status">${esc(u.business ? `${u.business} · ` : "")}${status}</p>
-    ${u.role !== "customer" ? `<p><a class="btn btn-ube" href="wholesale.html">${u.role === "trade" ? "Open the trade calculator" : "See application status"}</a></p>` : ""}
+    ${u.role !== "customer" ? `<p><a class="btn btn-ube" href="/wholesale">${u.role === "trade" ? "Open the trade calculator" : "See application status"}</a></p>` : ""}
     <h2>Your orders</h2>
-    ${orders.length ? `<ul class="acct-orders">${orders.map((o) => `<li><a href="order.html?id=${o.id}">#${o.id}</a><span>${new Date(o.created).toLocaleDateString("en-GB")}</span><span>${esc(o.status)}</span><strong>${formatGBP(o.total)}</strong></li>`).join("")}</ul>` : `<p>No orders yet. <a href="shop.html">Shop ube powder</a>.</p>`}
+    ${orders.length ? `<ul class="acct-orders">${orders.map((o) => `<li><a href="/order?id=${o.id}">#${o.id}</a><span>${new Date(o.created).toLocaleDateString("en-GB")}</span><span>${esc(o.status)}</span><strong>${formatGBP(o.total)}</strong></li>`).join("")}</ul>` : `<p>No orders yet. <a href="/shop">Shop ube powder</a>.</p>`}
     <button type="button" class="btn btn-line" data-logout>Log out</button>`;
   $("[data-logout]").addEventListener("click", () => { store.logout(); render(); $("#li-email")?.focus(); });
 }

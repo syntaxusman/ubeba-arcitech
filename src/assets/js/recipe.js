@@ -9,7 +9,7 @@ const box = $("[data-recipe]");
 
 if (!r) {
   document.title = "Recipe not found · Ubeba";
-  box.innerHTML = `<div class="wrap missing"><h1>We could not find that recipe.</h1><p><a href="recipes.html">See all recipes</a></p></div>`;
+  box.innerHTML = `<div class="wrap missing"><h1>We could not find that recipe.</h1><p><a href="/recipes">See all recipes</a></p></div>`;
 } else if (!r.full) {
   document.title = `${r.title} · Ubeba`;
   box.innerHTML = `
@@ -20,7 +20,7 @@ if (!r) {
         <h1>${esc(r.title)}</h1>
         <p class="r-intro">${esc(r.intro)}</p>
         <p class="notice">The full method for this recipe moves across from the current site in the full build. The ube latte shows how every recipe page will work.</p>
-        <div class="r-actions"><a class="btn btn-ube" href="recipe.html?r=ube-latte">See the ube latte</a><a class="btn btn-line" href="shop.html">Shop the ube</a></div>
+        <div class="r-actions"><a class="btn btn-ube" href="/recipe?r=ube-latte">See the ube latte</a><a class="btn btn-line" href="/shop">Shop the ube</a></div>
       </div>
     </div>`;
 } else {
@@ -35,7 +35,7 @@ if (!r) {
           <p class="r-meta">${esc(r.time)} · ${r.filters.map(esc).join(", ")}</p>
           <h1>${esc(r.title)}</h1>
           <p class="r-intro">${esc(r.intro)}</p>
-          <a class="btn btn-ube" href="shop.html">Shop the ube</a>
+          <a class="btn btn-ube" href="/shop">Shop the ube</a>
         </div>
         ${r.photoData ? `<img class="r-photo r-img" src="${r.photoData}" alt="${esc(r.title)}">` : ui.photo(r.img, r.alt, { cls: "r-photo r-img", eager: true, label: r.photo })}
         <svg class="art r-art" aria-hidden="true" viewBox="0 0 10 10"><use href="#whisk"/></svg>
@@ -82,7 +82,7 @@ if (!r) {
       <aside class="r-shop on-dark">
         <svg class="art" aria-hidden="true" viewBox="0 0 10 10"><use href="#stack-1"/></svg>
         <p>Made with Ubeba ube powder. Each latte uses 1 to 2 teaspoons.</p>
-        <a class="btn btn-mango" href="shop.html">Shop the ube</a>
+        <a class="btn btn-mango" href="/shop">Shop the ube</a>
       </aside>
     </article>`;
   // give inline svgs their proportions

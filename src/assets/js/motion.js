@@ -7,8 +7,8 @@ const load = (src) => new Promise((ok, fail) => {
 });
 
 export async function start() {
-  await load("assets/vendor/gsap.min.js");
-  await load("assets/vendor/ScrollTrigger.min.js");
+  await load("/assets/vendor/gsap.min.js");
+  await load("/assets/vendor/ScrollTrigger.min.js");
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
   // Phones: the address bar showing or hiding must not re-measure the pinned story mid-scroll.
@@ -18,7 +18,7 @@ export async function start() {
   const desktop = matchMedia("(min-width: 60rem) and (pointer: fine)").matches;
   if (desktop) {
     try {
-      await load("assets/vendor/lenis.min.js");
+      await load("/assets/vendor/lenis.min.js");
       const lenis = new window.Lenis({ autoRaf: false, lerp: 0.14, anchors: true });
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add((t) => lenis.raf(t * 1000));

@@ -53,8 +53,8 @@ legend { font: var(--display-weight) 1.5rem/1 var(--font-display); margin-bottom
 .ws-hero { position: relative; max-width: var(--max); margin-inline: auto; padding: var(--s7) var(--margin) var(--s6); overflow: clip; display: grid; gap: var(--s4); }
 .ws-hero h1 { font-size: var(--h2); max-width: 14ch; }
 .ws-hero p { font-size: 1.125rem; margin-top: var(--s4); }
-.ws-photo { margin: var(--s3) 0 0; border-radius: var(--radius-tile); overflow: hidden; aspect-ratio: 16 / 10; background: var(--lilac-pale); }
-.ws-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+.ws-photo { margin: var(--s3) 0 0; border-radius: var(--radius-tile); overflow: hidden; aspect-ratio: 1 / 1; background: var(--lilac-pale); }
+.ws-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 @media (min-width: 48rem) {
   .ws-hero { grid-template-columns: 1fr minmax(16rem, 24rem); align-items: center; gap: var(--s7); }
   .ws-photo { margin: 0; aspect-ratio: 4 / 4.6; border-radius: 48% 52% 1.75rem 1.75rem / 26% 26% 1.75rem 1.75rem; }
@@ -261,7 +261,6 @@ legend { font: var(--display-weight) 1.5rem/1 var(--font-display); margin-bottom
   .rgrid { grid-template-columns: repeat(12, 1fr); gap: var(--s6) var(--gutter); }
   .rtile { grid-column: span 3; }
   .rtile-lead { grid-column: 1 / 7; grid-row: span 2; }
-  .rtile-n1, .rtile-n3 { margin-top: var(--s7); }
   /* a sixth recipe would sit alone on its row: make it a wide feature instead */
   .rtile:nth-child(6):last-child { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s6); align-items: center; margin-top: var(--s4); }
   .rtile:nth-child(6):last-child .rtile-img, .rtile:nth-child(6):last-child .photo { aspect-ratio: 16 / 9; }

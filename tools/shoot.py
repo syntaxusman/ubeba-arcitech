@@ -48,7 +48,7 @@ with socketserver.TCPServer(("127.0.0.1", 0), handler) as srv:
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             for page in a.pages:
-                url = page if "." in page.split("?")[0] else page + ".html"
+                url = page.replace(".html", "")
                 pg.goto(f"http://127.0.0.1:{port}/{url}")
                 if a.js:
                     pg.evaluate(a.js)

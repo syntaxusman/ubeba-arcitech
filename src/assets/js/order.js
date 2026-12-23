@@ -9,7 +9,7 @@ const o = store.state().orders.find((x) => x.id === id);
 const box = $("[data-order]");
 
 if (!o) {
-  box.innerHTML = `<h1>We could not find that order.</h1><p>Orders in this demo only last for this browser tab. <a href="shop.html">Back to the shop</a>.</p>`;
+  box.innerHTML = `<h1>We could not find that order.</h1><p>Orders in this demo only last for this browser tab. <a href="/shop">Back to the shop</a>.</p>`;
 } else {
   const label = (l) => (l.kind === "trade" ? `Trade ube powder, ${l.units} x 100g (${l.discount}% off)` : `Ube powder, ${l.pack} x ${l.qty}`);
   box.innerHTML = `
@@ -19,5 +19,5 @@ if (!o) {
     <ul class="sum-lines">${o.lines.map((l) => `<li><span>${esc(label(l))}</span><strong>${formatGBP(l.total)}</strong></li>`).join("")}</ul>
     <p class="sum-row sum-total"><span>Total</span><strong>${formatGBP(o.total)}</strong></p>
     <p class="done-meta">${esc(o.payment)}. Delivering to ${esc(o.address)}.</p>
-    <div class="done-actions"><a class="btn btn-ube" href="recipe.html?r=ube-latte">Make your first latte</a><a class="btn btn-line" href="admin.html#orders">See it in the owner view</a></div>`;
+    <div class="done-actions"><a class="btn btn-ube" href="/recipe?r=ube-latte">Make your first latte</a><a class="btn btn-line" href="/admin#orders">See it in the owner view</a></div>`;
 }

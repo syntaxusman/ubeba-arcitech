@@ -1,5 +1,5 @@
 """Scroll a page one viewport at a time with motion ON and screenshot each step, like a visitor sees it.
-    python tools/walkshots.py index.html --width 1440 --step 0.8"""
+    python tools/walkshots.py index --width 1440 --step 0.8"""
 import argparse, subprocess, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright

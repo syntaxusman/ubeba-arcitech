@@ -11,11 +11,11 @@ const form = $("[data-quick-add]");
 const pickImg = $("[data-pick-img]");
 function showPhoto(id) {
   const name = `pack${id.replace("g", "")}`;
-  const src = `assets/img/${name}-${IMAGES[name].w[0]}.webp`;
+  const src = `/assets/img/${name}-${IMAGES[name].w[0]}.webp`;
   if (!pickImg || pickImg.getAttribute("src") === src) return;
   pickImg.classList.add("is-swapping");
   const next = new Image(); next.src = src;
-  next.decode().catch(() => {}).then(() => { pickImg.src = src; pickImg.style.objectPosition = IMAGES[name].pos || ""; pickImg.classList.remove("is-swapping"); });
+  next.decode().catch(() => {}).then(() => { const [w, h] = IMAGES[name].ratio; const fig = pickImg.parentElement; fig.classList.toggle("is-portrait", h > w); fig.style.setProperty("--pick-bg", `url(${src})`); pickImg.src = src; pickImg.style.objectPosition = h > w ? "" : IMAGES[name].pos || ""; pickImg.classList.remove("is-swapping"); });
 }
 function showPack() {
   const p = store.pack(new FormData(form).get("pack"));
