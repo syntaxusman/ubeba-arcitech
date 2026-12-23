@@ -53,7 +53,12 @@ legend { font: var(--display-weight) 1.5rem/1 var(--font-display); margin-bottom
 .ws-hero { position: relative; max-width: var(--max); margin-inline: auto; padding: var(--s7) var(--margin) var(--s6); overflow: clip; display: grid; gap: var(--s4); }
 .ws-hero h1 { font-size: var(--h2); max-width: 14ch; }
 .ws-hero p { font-size: 1.125rem; margin-top: var(--s4); }
-.ws-art { width: 9rem; justify-self: end; rotate: 10deg; }
+.ws-photo { margin: var(--s3) 0 0; border-radius: var(--radius-tile); overflow: hidden; aspect-ratio: 16 / 10; background: var(--lilac-pale); }
+.ws-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+@media (min-width: 48rem) {
+  .ws-hero { grid-template-columns: 1fr minmax(16rem, 24rem); align-items: center; gap: var(--s7); }
+  .ws-photo { margin: 0; aspect-ratio: 4 / 4.6; border-radius: 48% 52% 1.75rem 1.75rem / 26% 26% 1.75rem 1.75rem; }
+}
 .ws-grid { display: grid; gap: var(--s7); }
 .ws-points { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s5); align-content: start; }
 .ws-points li { padding-left: var(--s5); border-left: 3px solid var(--lilac); }

@@ -1,6 +1,33 @@
 import * as ui from "./ui.js";
 import * as store from "./store.js";
 import { formatGBP } from "./pricing.js";
+import { GALLERY } from "./data.js";
+
+// Gallery: the chosen pack first, then the back of the pouch and the map photo.
+let view = 0;
+function showGallery(p) {
+  const shots = [{ img: p.img, label: `${p.label} pack`, alt: p.alt }, ...GALLERY];
+  const fig = $("[data-photo]");
+  const key = `${p.id}:${view}`;
+  if (fig.dataset.key !== key) {
+    fig.dataset.key = key;
+    const s = shots[view];
+    fig.innerHTML = ui.photo(s.img, s.alt, { sizes: "(min-width: 60rem) 44vw, 90vw", eager: true, label: p.photo });
+  }
+  const thumbs = $("[data-thumbs]");
+  if (thumbs.dataset.pack !== p.id) {
+    thumbs.dataset.pack = p.id;
+    thumbs.innerHTML = shots.map((s, i) => `<button type="button" class="thumb-btn" data-view="${i}" aria-pressed="${i === view}">${ui.photo(s.img, "", { sizes: "5rem" })}<span class="sr-only">${s.label}</span></button>`).join("");
+  } else {
+    thumbs.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.view) === view)));
+  }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-thumbs] [data-view]");
+  if (!b) return;
+  view = Number(b.dataset.view);
+  showGallery(current());
+});
 
 ui.init();
 const { $, $$ } = ui;
@@ -38,11 +65,7 @@ function render(announce = false) {
   const sv = $("[data-saving]");
   sv.hidden = saving <= 0;
   sv.textContent = saving > 0 ? `Save ${formatGBP(saving)} against single pouches` : "";
-  const fig = $("[data-photo]");
-  if (fig.dataset.pack !== p.id) {
-    fig.dataset.pack = p.id;
-    fig.innerHTML = ui.photo(p.img, p.alt, { sizes: "(min-width: 60rem) 44vw, 90vw", eager: true, label: p.photo });
-  }
+  showGallery(p);
   $("[data-total]").textContent = formatGBP(p.price * n);
   $("[data-sticky-name]").textContent = `Ube powder, ${p.label}${n > 1 ? ` x ${n}` : ""}`;
   $("[data-sticky-price]").textContent = formatGBP(p.price * n);
@@ -59,6 +82,7 @@ function render(announce = false) {
 
 form.addEventListener("change", (e) => {
   if (e.target.name !== "pack") return;
+  view = 0;
   const url = new URL(location.href);
   url.searchParams.set("pack", e.target.value);
   history.replaceState(null, "", url);

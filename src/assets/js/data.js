@@ -9,7 +9,15 @@ export const IMAGES = {
   cupcakes: { w: [560, 1000], ratio: [1000, 1000] },
   bowls: { w: [560, 1000], ratio: [1000, 1000] },
   pancakes: { w: [560, 1000], ratio: [1000, 1000] },
+  back: { w: [560, 1000], ratio: [1000, 1500], pos: "50% 45%" },
+  why: { w: [560, 1000], ratio: [1000, 1333], pos: "50% 50%" },
 };
+
+// Extra product photos for the shop gallery, after the photo of the chosen pack.
+export const GALLERY = [
+  { img: "back", label: "Back of the pouch", alt: "The back of a Ubeba pouch, showing the ingredients and nutrition information" },
+  { img: "why", label: "Bohol and Antique", alt: "A hand holding a pouch of Ubeba ube powder over a map of the Philippines, with Bohol and Antique marked" },
+];
 
 export const PRODUCT = {
   id: "ube-powder",
