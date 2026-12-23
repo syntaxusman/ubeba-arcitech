@@ -1,0 +1,16 @@
+# Decisions made without the client
+
+Each entry: what, why, how to undo. Items marked **client** need her sign-off before launch.
+
+1. **Local setup: wp-env.** Docker and Node are installed; PHP and Composer are not. wp-env needs only Docker + Node.
+2. **Heading font: Fredoka (OFL), self-hosted**, behind one token `--font-display`. Swap for VAG Rounded Next once licensed. **client**
+3. **Trade prices: PRD sample tiers**, labelled "Sample pricing" on screen. Her published rates (£60/kg, £55/kg from 15kg, £50 trial kilo) are far lower. **client**
+4. **Missing photos:** brand-colour blocks labelled with the photo needed. No pack is drawn or generated.
+5. **Brand references.** No `assets/` folder was supplied. The logo, pack and existing photos were viewed on the public live site
+   for reference only; none are copied into the build. The line style (thin even stroke, short hatch marks, a whole ube with
+   fanned slices) is taken from the logo/pack drawing.
+6. **Copy:** drafted from PRD facts only and marked `data-approval="client"` in markup. Headline is the PRD draft. **client**
+7. **PRD self-conflict — trade dearer than retail.** With the sample tiers, 9 trade units (£116.91) cost more than three 300g packs (£110.97),
+   which breaks the PRD's own rule. Default: keep the sample tiers (as instructed) and have the calculator say when retail packs are cheaper.
+   Real tiers must fix it. **client**
+8. **PRD path.** The brief expected `docs/PRD.md`; it was at the repo root and has been moved there.
