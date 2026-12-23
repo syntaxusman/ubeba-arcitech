@@ -37,3 +37,8 @@ Each entry: what, why, how to undo. Items marked **client** need her sign-off be
 19. **AI photos used as the client's own** (user's instruction, 23 Dec 2026). The "Why Ubeba" photo (pouch over a map with
     Bohol and Antique) leads the wholesale page and is the third shop photo; the back-of-pouch photo is the second shop photo.
     No "Concept image" label, because the client made and approved them.
+20. **Story redrawn as three clear processes** (user feedback: the motion after the first scene made no sense).
+    Farms: one drawn plant in section, the vine grows up a stake, the stem reaches below the soil, the ube swells underground.
+    Powder: three labelled steps, harvested, sliced and dried, milled, each appearing in order.
+    Kitchen: the latte photo with a drawn spoon tipping in.
+21. **Wider layout** (user feedback): content width 1472px, side margins 16px on phones up to 48px on desktop.

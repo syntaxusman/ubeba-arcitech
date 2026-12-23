@@ -1,6 +1,7 @@
 import * as ui from "./ui.js";
 import * as store from "./store.js";
 import { formatGBP } from "./pricing.js";
+import { IMAGES } from "./data.js";
 
 ui.init();
 const { $, $$ } = ui;
@@ -9,11 +10,12 @@ const { $, $$ } = ui;
 const form = $("[data-quick-add]");
 const pickImg = $("[data-pick-img]");
 function showPhoto(id) {
-  const src = `assets/img/pack${id.replace("g", "")}-${id === "100g" ? 560 : 720}.webp`;
+  const name = `pack${id.replace("g", "")}`;
+  const src = `assets/img/${name}-${IMAGES[name].w[0]}.webp`;
   if (!pickImg || pickImg.getAttribute("src") === src) return;
   pickImg.classList.add("is-swapping");
   const next = new Image(); next.src = src;
-  next.decode().catch(() => {}).then(() => { pickImg.src = src; pickImg.classList.remove("is-swapping"); });
+  next.decode().catch(() => {}).then(() => { pickImg.src = src; pickImg.style.objectPosition = IMAGES[name].pos || ""; pickImg.classList.remove("is-swapping"); });
 }
 function showPack() {
   const p = store.pack(new FormData(form).get("pack"));

@@ -37,8 +37,8 @@
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem;
   --s6: 2rem; --s7: 3rem; --s8: 4.5rem; --s9: 7rem; --s10: 10rem;
   --gutter: 1rem;
-  --margin: clamp(1.25rem, 0.3rem + 4vw, 4.5rem);   /* page side margin: 20px phone, 72px wide desktop */
-  --max: 76rem;                                      /* 1216px content width */
+  --margin: clamp(1rem, 0.25rem + 3vw, 3rem);       /* page side margin: 16px phone, 48px desktop */
+  --max: 92rem;                                      /* 1472px content width */
 
   /* illustration */
   --line: 1.6px;

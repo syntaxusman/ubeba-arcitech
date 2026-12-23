@@ -333,6 +333,74 @@ def vine():
     return out, (min(xs) - 14, min(ys) - 14, max(xs) - min(xs) + 30, max(ys) - min(ys) + 30)
 
 
+def plant():
+    """Ube plant in section: a stake, the vine climbing it with heart leaves, the soil line,
+    and the tuber underground on the end of the stem. Parts are grouped so motion can grow them in order."""
+    g = lambda cls, parts: f'<g class="{cls}">' + "".join(parts) + "</g>"
+    sx = 300  # stake / stem x
+    stake = [ln(cr_open([(sx - 2, 30), (sx + 1, -120), (sx - 1, -260), (sx + 2, -370)])),
+             ln(cr_open([(sx + 7, 24), (sx + 9, -150), (sx + 6, -368)]))]
+    # vine: a loose spiral up the stake
+    pts = []
+    for i in range(60):
+        t = i / 59
+        y = 10 - t * 350
+        x = sx + 4 + math.sin(t * 5.2 * math.pi) * (26 - 10 * t)
+        pts.append((x + R.uniform(-1.2, 1.2), y))
+    vine_line = [ln(cr_open(pts))]
+    leaves = []
+    allpts = list(pts)
+    for t, side, h in ((0.2, 1, 92), (0.36, -1, 104), (0.55, 1, 96), (0.72, -1, 84), (0.9, 1, 70)):
+        i = int(t * 59)
+        x, y = pts[i]
+        o, lp = leaf(H=h, W=h * 0.84, a=side * R.uniform(0.75, 1.05), cx=x, cy=y)
+        leaves.append(g("g-leaf", o))
+        allpts += lp
+    # tendril at the top
+    tp = []
+    x0, y0 = pts[-1]
+    for i in range(20):
+        t = i / 19
+        r = 16 * (1 - t) + 2
+        a = t * 2.4 * math.pi
+        tp.append((x0 + 20 * t + r * math.sin(a), y0 - 10 - r * (1 - math.cos(a)) * 0.7))
+    vine_line.append(ln(cr_open(tp)))
+    # soil: one long line with short ticks and stipple below
+    soil = [ln(cr_open([(20, 32), (160, 27), (300, 34), (450, 26), (590, 31)]))]
+    for x in range(40, 580, 34):
+        soil.append(tick(x + R.uniform(-6, 6), 46 + R.uniform(-4, 8), R.uniform(6, 11), R.uniform(-0.3, 0.3)))
+    for _ in range(26):
+        x, y = R.uniform(30, 570), R.uniform(55, 250)
+        soil.append(f'<circle class="fl2" cx="{f(x)}" cy="{f(y)}" r="{f(R.uniform(1.4, 2.6))}"/>')
+    # stem down from the stake to the tuber
+    stem = [ln(cr_open([(sx + 4, 30), (sx - 4, 70), (sx + 6, 108), (sx + 2, 132)]))]
+    # tuber: lies along the ground, hanging off the stem end
+    L, W = 330, 62
+    top, bot = tuber_pts(L, W, tc=1.0, n=18, bend=-10, seed_phase=0.7)
+    ox, oy = sx - L * 0.48, 182
+    top = [(x + ox, y + oy) for x, y in top]
+    bot = [(x + ox, y + oy) for x, y in bot]
+    body = top + list(reversed(bot))
+    tub = [offset(fill(cr_closed(body))), ln(sketch(body, 2))]
+    for t in (0.22, 0.45, 0.68):
+        i = int(t * (len(top) - 1))
+        x, yt = top[i]
+        yb = bot[i][1]
+        tub.append(skin_marks(x, yt + (yb - yt) * 0.32, 1))
+    # thin roots
+    for t, d in ((0.3, 1), (0.55, 1), (0.8, 1), (0.12, -1)):
+        i = int(t * (len(bot) - 1))
+        x, y = bot[i]
+        tub.append(ln(cr_open([(x, y - 2), (x + d * 8, y + 16), (x + d * 4, y + 32), (x + d * 12, y + 44)])))
+    for x0, y0, d in ((top[0][0], (top[0][1] + bot[0][1]) / 2, -1), (top[-1][0], (top[-1][1] + bot[-1][1]) / 2, 1)):
+        tub.append(ln(cr_open([(x0, y0), (x0 + d * 16, y0 + 5), (x0 + d * 30, y0 + 1)])))
+    allpts += body + [(20, 32), (590, 250)]
+    parts = [g("g-soil", soil), g("g-stake", stake), g("g-stem", stem), g("g-tuber", tub), g("g-vine", vine_line), g("g-leaves", leaves)]
+    xs = [p[0] for p in allpts]
+    ys = [p[1] for p in allpts]
+    return parts, (min(xs) - 14, min(ys) - 14, max(xs) - min(xs) + 28, max(ys) - min(ys) + 40)
+
+
 def whisk():
     out = []
     # handle along -x
@@ -534,6 +602,7 @@ def main():
     syms.append(symbol("crumbs", *crumbs()))
     syms.append(symbol("powder", *powder()))
     syms.append(symbol("vine", *vine()))
+    syms.append(symbol("plant", *plant()))
     o, pts = leaf(H=130, W=110)
     xs = [p[0] for p in pts]
     ys = [p[1] for p in pts]

@@ -32,17 +32,32 @@
 .scene h3 { font-size: var(--h2); max-width: 11ch; color: var(--cream); }
 .scene-copy p { margin-top: var(--s4); color: var(--lilac-pale); }
 .scene-copy .btn { margin-top: var(--s5); }
-.scene-art { position: relative; height: 17rem; }
-.scene-art > * { position: absolute; }
+.scene-art { position: relative; }
 
-.farm-vine { width: 88%; left: 6%; top: 0; }
-.soil { left: -6%; right: -6%; top: 46%; border-top: 1.6px solid var(--lilac); opacity: .45; rotate: -1.5deg; }
-.farm-ube { width: 76%; left: 12%; top: 56%; }
-.p-fresh { width: 40%; left: 0; top: 0; }
-.p-mid { width: 30%; left: 36%; top: 3.5rem; rotate: 12deg; }
-.p-powder { width: 58%; right: 0; bottom: 0; --fill: var(--lilac) !important; color: var(--lilac-pale) !important; }
-.k-mug { width: 50%; left: 26%; bottom: 0; --fill: var(--lilac-pale) !important; --fill-2: var(--lilac) !important; }
-.k-spoon { width: 48%; left: 46%; top: 2.5rem; rotate: -22deg; transform-origin: 10% 60%; --fill: var(--lilac) !important; z-index: 2; }
+.scene-art { height: auto; }
+/* 1. farm: one drawn plant, vine above the soil, ube below */
+.farm-box { position: relative; width: min(100%, 19rem); margin-inline: auto; }
+.farm-plant { width: 100%; aspect-ratio: 598 / 648; display: block; color: var(--lilac); --fill: #6b2a8a; --fill-2: #4a1366; }
+.farm-plant .g-leaves { --fill: var(--ube); }
+.farm-label { position: absolute; font: var(--display-weight) .95rem/1 var(--font-display); color: var(--mango); }
+.farm-label-up { left: 2%; top: 30%; }
+.farm-label-down { left: 2%; top: 95%; }
+/* 2. powder: three steps in a row, joined by a dashed line */
+.process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); align-items: end; position: relative; }
+.process::before { content: ""; position: absolute; left: 12%; right: 12%; top: 38%; border-top: 2px dashed rgb(226 189 255 / .45); }
+.proc-step { position: relative; display: grid; justify-items: center; gap: var(--s3); text-align: center; font-weight: 700; color: var(--cream); font-size: .9rem; }
+.proc-art { width: 100%; height: 6.5rem; }
+.p-ube { --fill: #6b2a8a; --fill-2: var(--lilac-pale); }
+.proc-slices { position: relative; width: 100%; height: 6.5rem; display: block; }
+.proc-slices .proc-art { position: absolute; width: 78%; height: auto; }
+.p-s1 { left: 0; top: 0; --fill: var(--lilac) !important; --fill-2: var(--lilac-pale) !important; color: var(--ube) !important; }
+.p-s2 { right: 0; bottom: 0; width: 58% !important; --fill: var(--lilac) !important; --fill-2: var(--lilac-pale) !important; color: var(--ube) !important; }
+.p-powder { --fill: var(--lilac) !important; color: var(--lilac-pale) !important; }
+/* 3. kitchen: the real latte, a drawn spoon tipping in */
+.kitchen-art { position: relative; width: min(100%, 22rem); margin-inline: auto; }
+.k-photo { margin: 0; aspect-ratio: 1; border-radius: 48% 52% 1.5rem 1.5rem / 30% 30% 1.5rem 1.5rem; overflow: hidden; }
+.k-photo img { width: 100%; height: 100%; object-fit: cover; }
+.k-spoon { position: absolute; width: 44%; right: 2%; top: 6%; rotate: -24deg; transform-origin: 8% 50%; --fill: var(--lilac) !important; color: var(--cream) !important; }
 
 /* motion mode: a tall section with a sticky stage. Scenes share the stage, one at a time.
    Sticky (not JS pinning) so the page never shifts when the stage locks or lets go. */
@@ -105,8 +120,9 @@
 /* pack picker tile */
 .t-pack { background: var(--ube); color: var(--cream); display: grid; }
 .t-pack h3 { color: var(--cream); }
-.pick-photo { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--lilac-pale); }
-.pick-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: opacity .25s; }
+/* the photo never sizes the tile: it fills a fixed frame, so switching packs (portrait or landscape photo) never resizes the card */
+.pick-photo { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--lilac-pale); }
+.pick-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transition: opacity .25s; }
 .pick-photo img.is-swapping { opacity: 0; }
 .pick-body { padding: var(--s5); }
 .picker fieldset { border: 0; padding: 0; margin: var(--s4) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
@@ -152,13 +168,12 @@
   .hero-in { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--s7); }
   .hero h1 { font-size: clamp(3rem, 1rem + 5vw, 4.5rem); max-width: 10ch; }
   .scene { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--s6); }
-  .scene-art { height: 20rem; }
   .map-in { grid-template-columns: 1fr 1fr; align-items: center; }
   .bento { grid-template-columns: 1fr 1fr; }
   .t-latte { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
   .t-latte .tile-copy { align-self: end; padding: var(--s6); }
   .t-pack { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
-  .pick-photo { aspect-ratio: auto; height: 100%; }
+  .pick-photo { aspect-ratio: auto; height: 100%; min-height: 20rem; }
   .teaser-grid { grid-template-columns: 2fr 1fr 1fr; align-items: start; }
   .rcard-lead { grid-column: auto; }
   .trade-in { grid-template-columns: 1fr 1fr; }
@@ -182,18 +197,16 @@
   .scene { grid-template-columns: repeat(12, 1fr); gap: 0 var(--gutter); }
   .scene-copy { grid-column: 1 / 6; }
   .scene-copy p { font-size: 1.25rem; }
-  .scene-art { grid-column: 7 / 13; height: 26rem; }
+  .scene-art { grid-column: 7 / 13; }
   .story.is-motion { padding-block: 0; }
   .story.is-motion .story-pin { padding-block: calc(var(--header-h) + var(--s5)) var(--s6); }
   .story.is-motion .story-steps { margin-bottom: 0; }
   .story.is-motion .scene { align-content: center; }
-  .farm-vine { width: 74%; left: 13%; }
-  .farm-ube { width: 70%; left: 15%; }
-  .p-fresh { width: 32%; left: 2%; top: 1rem; }
-  .p-mid { width: 25%; left: 34%; top: 5rem; }
-  .p-powder { width: 54%; right: 0; bottom: 1rem; }
-  .k-mug { width: 40%; left: 30%; }
-  .k-spoon { width: 40%; left: 50%; top: 5rem; }
+  .farm-box { width: min(100%, 30rem, calc((100svh - 15rem) * 0.92)); }
+  .process { grid-column: 7 / 13; gap: var(--s5); }
+  .proc-art, .proc-slices { height: 11rem; }
+  .proc-step { font-size: 1rem; }
+  .kitchen-art { width: min(100%, 30rem, calc(100svh - 17rem)); }
 
   .map { padding-block: var(--s9) var(--s6); }
   .map-in { grid-template-columns: repeat(12, 1fr); gap: var(--gutter); }
@@ -212,7 +225,8 @@
   .t-smooth { grid-area: 2 / 8 / 3 / 13; min-height: 0; }
   .t-smooth h3 { font-size: 1.875rem; }
   .t-pack { grid-area: 3 / 1 / 4 / 13; grid-template-columns: 5fr 7fr; }
-  .pick-photo { min-height: 22rem; }
+  .pick-photo { min-height: 0; }
+  .t-pack { min-height: 22rem; }
   .pick-body { padding: var(--s7); display: grid; align-content: center; }
   .picker { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--s6); align-items: end; }
   .picker fieldset { grid-column: 1 / -1; max-width: 30rem; }

@@ -58,25 +58,42 @@ function story(gsap, ScrollTrigger) {
     defaults: { ease: "none" },
     scrollTrigger: {
       trigger: story, start: "top top", end: "bottom bottom", scrub: 0.5,
-      onUpdate: (st) => setStep(st.progress < 0.32 ? 0 : st.progress < 0.68 ? 1 : 2),
+      onUpdate: (st) => setStep(st.progress < 0.35 ? 0 : st.progress < 0.7 ? 1 : 2),
     },
   });
-  // 1. farm: the ube settles under the soil, the vine sways
-  tl.fromTo(q(".farm-ube"), { y: 40 }, { y: -6, duration: 1 }, 0)
-    .fromTo(q(".farm-vine"), { rotate: -3 }, { rotate: 2, duration: 1, transformOrigin: "50% 100%" }, 0)
-  // 2. cut to powder. One scene fully leaves before the next arrives, so text never overlaps.
-    .to(scenes[0], { autoAlpha: 0, y: -30, duration: 0.25 }, 1)
-    .fromTo(scenes[1], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 1.3)
-    .fromTo(q(".p-fresh"), { x: -60, rotate: -20 }, { x: 0, rotate: 0, duration: 0.4 }, 1.3)
-    .fromTo(q(".p-mid"), { x: -40, y: -20, rotate: -10 }, { x: 0, y: 0, rotate: 12, duration: 0.4 }, 1.45)
-    .fromTo(q(".p-powder"), { scaleY: 0.1 }, { scaleY: 1, duration: 0.5, transformOrigin: "50% 100%" }, 1.6)
-  // 3. into the cup
-    .to(scenes[1], { autoAlpha: 0, y: -30, duration: 0.25 }, 2.4)
-    .fromTo(scenes[2], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 2.7)
-    .fromTo(q(".k-mug"), { y: 30 }, { y: 0, duration: 0.35 }, 2.7)
-    .fromTo(q(".k-spoon"), { y: -100, x: -50, rotate: 30 }, { y: 0, x: 0, rotate: 0, duration: 0.45 }, 2.8)
-    .to(q(".k-spoon"), { rotate: -28, duration: 0.25 }, 3.25)
-    .to({}, { duration: 0.35 });
+  // Inline the plant so each part can grow on its own.
+  const plant = q(".farm-plant");
+  const sym = document.getElementById("plant");
+  if (plant && sym) {
+    // the copied parts use the symbol's own coordinates, so take its viewBox too
+    plant.setAttribute("viewBox", sym.getAttribute("viewBox"));
+    plant.replaceChildren(...[...sym.childNodes].map((n) => n.cloneNode(true)));
+  }
+  const leaves = [...story.querySelectorAll(".farm-plant .g-leaf")];
+
+  // 1. farm: the vine climbs and leafs out, the stem reaches down, the ube swells underground
+  tl.fromTo(q(".g-vine"), { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.45 }, 0)
+    .fromTo(leaves, { scale: 0, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, duration: 0.25, stagger: 0.07 }, 0.08)
+    .fromTo(q(".farm-label-up"), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.15 }, 0.25)
+    .fromTo(q(".g-stem"), { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.2 }, 0.55)
+    .fromTo(q(".g-tuber"), { scale: 0.25, opacity: 0, transformOrigin: "50% 0%" }, { scale: 1, opacity: 1, duration: 0.4 }, 0.72)
+    .fromTo(q(".farm-label-down"), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.15 }, 0.9)
+  // 2. powder. One scene fully leaves before the next arrives, so text never overlaps.
+    .to(scenes[0], { autoAlpha: 0, y: -30, duration: 0.25 }, 1.3)
+    .fromTo(scenes[1], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 1.6)
+    .fromTo(q(".proc-step:nth-child(1)"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 1.7)
+    .fromTo(q(".proc-step:nth-child(2)"), { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.95)
+    .fromTo(q(".p-s1"), { x: -70, rotate: -25 }, { x: 0, rotate: 0, duration: 0.25 }, 1.95)
+    .fromTo(q(".p-s2"), { x: -90, rotate: -35 }, { x: 0, rotate: 0, duration: 0.25 }, 2.05)
+    .fromTo(q(".proc-step:nth-child(3)"), { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.3)
+    .fromTo(q(".p-powder"), { scaleY: 0.1, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.3 }, 2.3)
+  // 3. kitchen
+    .to(scenes[1], { autoAlpha: 0, y: -30, duration: 0.25 }, 2.85)
+    .fromTo(scenes[2], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 3.15)
+    .fromTo(q(".k-photo"), { scale: 0.9 }, { scale: 1, duration: 0.35 }, 3.15)
+    .fromTo(q(".k-spoon"), { x: 80, y: -70, rotate: 0 }, { x: 0, y: 0, rotate: -24, duration: 0.35 }, 3.3)
+    .to(q(".k-spoon"), { rotate: -48, duration: 0.25 }, 3.7)
+    .to({}, { duration: 0.3 });
 }
 
 function map(gsap) {
