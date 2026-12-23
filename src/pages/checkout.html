@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Checkout · Ubeba</title>
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page-checkout">
+<!--SPRITE-->
+<!--#include header-->
+<main id="main">
+<div class="page-head"><h1>Checkout</h1><p>Test mode. No card is asked for and no money is taken.</p></div>
+<div class="checkout wrap">
+  <form class="co-form" data-checkout-form novalidate>
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="field"><label for="co-name">Full name</label><input id="co-name" name="name" type="text" autocomplete="name" required><p class="field-error" data-err="name"></p></div>
+      <div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" autocomplete="email" required><p class="hint">For the demo, use an address ending in example.com.</p><p class="field-error" data-err="email"></p></div>
+      <div class="field"><label for="co-address">Delivery address</label><textarea id="co-address" name="address" autocomplete="street-address" required></textarea><p class="field-error" data-err="address"></p></div>
+      <div class="field"><label for="co-postcode">Postcode</label><input id="co-postcode" name="postcode" type="text" autocomplete="postal-code" required><p class="field-error" data-err="postcode"></p></div>
+    </fieldset>
+    <fieldset>
+      <legend>Payment</legend>
+      <label class="pay-opt"><input type="radio" name="pay" value="demo" checked> <span><strong>Demo payment</strong><br>Test mode. Places a sample order without charging anything.</span></label>
+    </fieldset>
+    <p class="field-error form-error" data-err="form" role="alert"></p>
+    <button class="btn btn-ube" type="submit" data-place>Place order</button>
+  </form>
+  <aside class="co-summary" aria-labelledby="sum-title">
+    <h2 id="sum-title">Order summary</h2>
+    <div data-summary></div>
+  </aside>
+</div>
+</main>
+<!--#include footer-->
+<!--#include cart-->
+<script type="module" src="assets/js/checkout.js"></script>
+</body>
+</html>

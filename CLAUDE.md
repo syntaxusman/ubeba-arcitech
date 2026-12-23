@@ -5,21 +5,18 @@ If the PRD and an instruction disagree, ask; do not guess.
 
 ## Run
 
-Stage 1–2 (static prototype, no WordPress yet):
-
-```sh
-cd prototype && python -m http.server 8080      # open http://localhost:8080
-python tools/shoot.py                           # screenshots at 390 and 1440 into prototype/shots/
-```
-
-From stage 3 (WordPress via wp-env; needs Docker Desktop running and Node 20+):
+Current build is a **front-end-only, session-based demo** (user's instruction, 23 Dec 2026). No WordPress yet.
 
 ```sh
 npm install
-npx wp-env start            # http://localhost:8888  (admin / password)
-npm run seed                # repeatable sample data (added in stage 3)
-npx wp-env stop
+npm start                      # builds src/ into site/, serves http://localhost:8080
+npm test                       # pricing unit tests
+python tests/e2e.py            # PRD acceptance checks (also a11y.py, keyboard.py, walkthrough.py)
+python tools/shoot.py          # screenshots at 390 and 1440 into shots/
 ```
+
+`prototype/` is the stage 1 design artifact; do not edit it. The later WordPress build (wp-env, `ubeba` block theme,
+`ubeba-trade` and `ubeba-recipes` plugins) is described in `docs/HANDOVER.md`.
 
 ## Machine
 
@@ -28,11 +25,12 @@ inside wp-env (`npx wp-env run cli wp ...`).
 
 ## Conventions
 
-- Theme `ubeba` is a custom block theme. All colours, type and spacing live in `theme.json`; nothing hard-coded elsewhere.
+- All colours, type and spacing live in `src/assets/css/tokens.css` (becomes `theme.json` in the block theme); nothing hard-coded elsewhere.
 - Business logic lives in plugins: `ubeba-trade` (accounts, tiers, calculator), `ubeba-recipes` (recipe type, scaling).
 - No page builder, starter theme or CSS framework. Plugins beyond WooCommerce and a PDF invoice plugin need a stated reason.
 - Heading font is one token (`--font-display`). Fredoka now; VAG Rounded Next later.
-- Prices: one server-side function. Round once, on the line total. The browser never sets a price.
+- Prices: one function (`src/assets/js/pricing.js` now, server-side PHP later). Whole pence, round once, on the line total.
+- State: everything in sessionStorage key `ubeba-demo-v1` via `store.js`. Links between pages stay in the same tab.
 - Motion: GSAP + ScrollTrigger, Lenis on desktop only. Transform/opacity only. Every animated section has a reduced-motion version.
   Shop must work if motion code fails to load.
 - PHP: WordPress coding standards, escape all output, sanitise all input, nonces + capability checks.

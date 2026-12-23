@@ -1,0 +1,47 @@
+/* Ubeba design tokens. These become theme.json settings in stage 3. */
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/fredoka.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../fonts/nunito-sans.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  /* colour — sampled from ubeba.co.uk on 2026-12-23, mango proposed */
+  --ube: #460c61;        /* text, headings, main buttons — 13.7:1 on cream */
+  --ube-skin: #2e0740;   /* footer, darkest story scene — 16.7:1 with cream */
+  --lilac: #e2bdff;      /* slices, fills, selected — 8.7:1 under ube text */
+  --lilac-pale: #f6ebff; /* second background */
+  --cream: #fffbf4;      /* page */
+  --mango: #ffb22e;      /* CTA on purple, pins, savings. Never text on cream (1.7:1) */
+
+  /* type — one token per role; swap Fredoka for VAG Rounded Next here */
+  --font-display: "Fredoka", "VAG Rounded Next", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --display-weight: 650;
+  --text: 1.0625rem;          /* 17px mobile */
+  --text-lg: 1.125rem;        /* 18px desktop */
+  --h1: clamp(2.75rem, 1.2rem + 6.4vw, 7.25rem);
+  --h2: clamp(2.25rem, 1.3rem + 3.9vw, 4.75rem);
+  --h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --leading-tight: 0.94;
+  --measure: 34em;            /* < 70 characters */
+
+  /* space */
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem;
+  --s6: 2rem; --s7: 3rem; --s8: 4.5rem; --s9: 7rem; --s10: 10rem;
+  --gutter: 1rem;
+  --margin: clamp(1.25rem, 0.5rem + 3.2vw, 3rem);
+  --max: 90rem;
+
+  /* illustration */
+  --line: 1.6px;
+  --radius-tile: 1.75rem;
+  --tap: 44px;
+}

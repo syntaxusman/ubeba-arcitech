@@ -424,6 +424,115 @@ def slice_stack(count):
     return out, (x0, y0, x1 - x0, y1 - y0)
 
 
+
+def whole_ube():
+    L, W = 520, 104
+    top, bot = tuber_pts(L, W, tc=1.0, n=18, bend=-12, seed_phase=1.3)
+    body = top + list(reversed(bot))
+    out = [offset(fill(cr_closed(body)))]
+    out.append(ln(sketch(body, 2.2)))
+    for t in (0.14, 0.27, 0.41, 0.55, 0.69, 0.82):
+        i = int(t * (len(top) - 1))
+        x, yt = top[i]
+        yb = bot[i][1]
+        side = R.choice((0.22, 0.3, 0.72, 0.8))
+        out.append(skin_marks(x + R.uniform(-8, 8), yt + (yb - yt) * side, 1 if side < 0.5 else -1))
+    for t, side in ((0.33, 0.5), (0.6, 0.38), (0.77, 0.62)):
+        i = int(t * (len(top) - 1))
+        x = top[i][0]
+        y = top[i][1] + (bot[i][1] - top[i][1]) * side
+        out.append(ln(sketch(ellipse_pts(x, y, 6, 3.2, a=R.uniform(-0.4, 0.4), n=7, wob=0.08), 0.8)))
+    for x0, y0, d in ((L * 0.99, -2, 1), (L * 0.015, 0, -1)):
+        out.append(ln(cr_open([(x0, y0), (x0 + d * 20, y0 + 6), (x0 + d * 38, y0 + 1), (x0 + d * 54, y0 + 9)])))
+    xs = [p[0] for p in body]; ys = [p[1] for p in body]
+    return out, (min(xs) - 70, min(ys) - 14, max(xs) - min(xs) + 140, max(ys) - min(ys) + 34)
+
+
+def mug():
+    R0, H = 78, 120
+    top = ellipse_pts(0, 0, R0, R0 * 0.26, n=14, wob=0.015, start=math.pi)
+    sl = [(-R0, 0), (-R0 * 0.99, H * 0.5), (-R0 * 0.9, H)]
+    sr = [(R0, 0), (R0 * 0.99, H * 0.5), (R0 * 0.9, H)]
+    base = [(-R0 * 0.9, H), (-R0 * 0.4, H + R0 * 0.2), (R0 * 0.4, H + R0 * 0.21), (R0 * 0.9, H)]
+    body = sl + list(reversed(sr))
+    out = [offset(fill(cr_closed([(-R0, 0), (-R0 * 0.99, H * 0.5), (-R0 * 0.9, H), (0, H + R0 * 0.21), (R0 * 0.9, H), (R0 * 0.99, H * 0.5), (R0, 0), (0, R0 * 0.26)])), 3, 2)]
+    surf = ellipse_pts(0, 6, R0 * 0.9, R0 * 0.2, n=14, wob=0.02)
+    out.append(fill(cr_closed(surf), "fl2"))
+    out.append(ln(sketch(top, 1.4)))
+    out.append(ln(cr_open(sl))); out.append(ln(cr_open(sr))); out.append(ln(cr_open(base)))
+    # foam swirl
+    out.append(ln(cr_open([(-40, 6), (-18, -4), (10, 2), (24, 10), (6, 16), (-12, 9), (0, 4), (14, 6)])))
+    # handle
+    h1 = [(R0 * 0.98, H * 0.18), (R0 + 40, H * 0.12), (R0 + 52, H * 0.42), (R0 + 30, H * 0.72), (R0 * 0.95, H * 0.74)]
+    h2 = [(R0 * 0.99, H * 0.32), (R0 + 24, H * 0.3), (R0 + 30, H * 0.46), (R0 + 18, H * 0.6), (R0 * 0.97, H * 0.6)]
+    out.append(ln(cr_open(h1))); out.append(ln(cr_open(h2)))
+    # steam
+    for x in (-24, 6, 32):
+        out.append(ln(cr_open([(x, -22), (x + 8, -40), (x - 4, -58), (x + 6, -76)])))
+    return out, (-R0 - 14, -90, 2 * R0 + 80, H + R0 * 0.21 + 104)
+
+
+def spoon():
+    out = []
+    bowl = ellipse_pts(0, 0, 46, 26, a=-0.08, n=12, wob=0.03)
+    out.append(offset(fill(cr_closed(bowl))))
+    out.append(ln(sketch(bowl, 1.4)))
+    heap = [(-38, -2), (-24, -22), (-4, -30), (18, -24), (36, -6)]
+    out.append(fill(cr_closed(heap + [(20, 6), (-20, 6)]), "fl"))
+    out.append(ln(cr_open(heap)))
+    out.append(stipple([(-30, -4), (-4, -26), (30, -6), (0, 2)], 10, (2, 3)))
+    out.append(ln(cr_open([(44, -4), (110, -16), (190, -30), (210, -32)])))
+    out.append(ln(cr_open([(44, 8), (110, -4), (190, -20), (212, -24)])))
+    out.append(ln(cr_open([(210, -32), (218, -29), (212, -24)])))
+    return out, (-58, -44, 290, 80)
+
+
+PH = {
+    "luzon": [(120.6,18.5),(121.2,18.6),(122.2,18.5),(122.3,17.1),(122.2,16.2),(121.6,15.8),(121.6,14.9),(122.0,14.2),(122.6,14.3),(123.0,13.8),(123.8,13.8),(124.1,13.0),(124.0,12.6),(123.3,13.0),(122.6,13.2),(122.0,13.6),(121.5,13.8),(120.9,13.9),(120.6,14.4),(120.9,14.6),(120.6,14.8),(120.2,14.8),(119.9,15.6),(119.8,16.3),(120.3,16.5),(120.4,17.5)],
+    "mindoro": [(120.4,13.5),(121.2,13.4),(121.5,12.9),(121.3,12.2),(120.9,12.4),(120.6,12.9)],
+    "palawan": [(119.3,11.4),(119.6,11.0),(119.2,10.2),(118.6,9.5),(117.9,8.8),(117.2,8.4),(117.5,8.9),(118.3,9.8),(118.9,10.6)],
+    "panay": [(121.9,11.9),(122.6,11.6),(123.1,11.2),(122.6,10.7),(122.0,10.5),(121.9,11.0)],
+    "negros": [(122.9,10.9),(123.5,10.8),(123.3,10.0),(123.1,9.3),(122.6,9.4),(122.4,9.9),(122.9,10.5)],
+    "cebu": [(123.9,11.3),(124.1,10.9),(123.9,10.4),(123.6,9.8),(123.3,9.5),(123.4,9.9),(123.7,10.6)],
+    "bohol": [(123.8,10.1),(124.4,10.15),(124.6,9.8),(124.3,9.6),(123.8,9.6),(123.7,9.8)],
+    "leyte": [(124.3,11.6),(125.0,11.3),(125.0,10.7),(125.2,10.2),(124.8,10.0),(124.6,10.6),(124.4,11.0)],
+    "samar": [(124.3,12.5),(125.2,12.6),(125.7,12.0),(125.7,11.2),(125.0,11.1),(124.8,11.5),(124.3,12.0)],
+    "masbate": [(123.2,12.6),(123.8,12.3),(123.9,12.1),(123.2,12.1)],
+    "mindanao": [(121.9,7.0),(122.2,7.6),(122.8,7.9),(123.4,8.6),(124.2,8.5),(124.8,9.0),(125.5,9.8),(126.0,9.3),(126.4,8.3),(126.6,7.3),(126.2,6.4),(125.6,5.9),(125.3,6.3),(124.9,5.8),(124.2,6.3),(124.0,7.2),(123.6,7.8),(122.9,7.5),(122.2,6.9)],
+}
+MAP_BOX = (116.6, 19.2, 127.2, 4.8)  # lon0, lat0, lon1, lat1
+MAP_S = 60
+
+
+def geo(lon, lat):
+    return ((lon - MAP_BOX[0]) * MAP_S, (MAP_BOX[1] - lat) * MAP_S)
+
+
+def ph_map():
+    out = []
+    W = (MAP_BOX[2] - MAP_BOX[0]) * MAP_S
+    H = (MAP_BOX[1] - MAP_BOX[3]) * MAP_S
+    for name, pts in PH.items():
+        P = [geo(*p) for p in pts]
+        # densify and wobble, so coasts read as drawn, not traced
+        Q = []
+        for k in range(len(P)):
+            a, b = P[k], P[(k + 1) % len(P)]
+            Q.append((a[0] + R.uniform(-2, 2), a[1] + R.uniform(-2, 2)))
+            Q.append(((a[0] + b[0]) / 2 + R.uniform(-3, 3), (a[1] + b[1]) / 2 + R.uniform(-3, 3)))
+        cls = "fl" if name in ("bohol", "panay") else "fl2"
+        out.append(f'<g class="isle isle-{name}">' + offset(fill(cr_closed(Q), cls)) + ln(sketch(Q, 2)) + "</g>")
+    # a few sea strokes
+    for x, y in ((80, 520), (520, 300), (470, 760), (130, 720)):
+        out.append(ln(f"M{x} {y}q10 -6 20 0t20 0"))
+    return out, (0, 0, W, H)
+
+
+def pin():
+    pts = [(0, 0), (-14, -22), (-15, -36), (-8, -47), (0, -50), (9, -46), (15, -35), (13, -21)]
+    out = [f'<path class="fl-pin" d="{cr_closed(pts)}"/>', ln(sketch(pts, 1)), ln(sketch(ellipse_pts(0, -34, 5.5, 5.5, n=7, wob=0.05), 0.6))]
+    return out, (-20, -56, 40, 60)
+
 def symbol(id_, parts, box):
     vb = " ".join(f(v) for v in box)
     return f'<symbol id="{id_}" viewBox="{vb}">{"".join(parts)}</symbol>'
@@ -432,6 +541,7 @@ def symbol(id_, parts, box):
 def main():
     syms = []
     syms.append(symbol("ube-cut", *cut_ube()))
+    syms.append(symbol("ube-whole", *whole_ube()))
     syms.append(symbol("slice-a", *slice_disk(R0=100, tilt=0.78, thick=(16, 20), a=-0.35)))
     syms.append(symbol("slice-b", *slice_disk(R0=92, tilt=0.6, thick=(10, 22), a=0.5)))
     syms.append(symbol("slice-c", *slice_disk(R0=96, tilt=0.7, thick=(-14, 20), a=0.15)))
@@ -447,21 +557,21 @@ def main():
     syms.append(symbol("leaf", o, (min(xs) - 12, min(ys) - 12, max(xs) - min(xs) + 28, max(ys) - min(ys) + 70)))
     syms.append(symbol("whisk", *whisk()))
     syms.append(symbol("glass", *glass()))
+    syms.append(symbol("mug", *mug()))
+    syms.append(symbol("spoon", *spoon()))
+    syms.append(symbol("map-ph", *ph_map()))
+    syms.append(symbol("pin", *pin()))
     for c in (1, 2, 3):
         syms.append(symbol(f"stack-{c}", *slice_stack(c)))
     sprite = '<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' + "".join(syms) + "</svg>"
-    idx = ROOT / "prototype" / "index.html"
-    html = idx.read_text(encoding="utf-8")
-    html = re.sub(r"<!--ART-->.*?<!--/ART-->", lambda m: "<!--ART-->" + sprite + "<!--/ART-->", html, flags=re.S)
-    # give every <svg><use href="#x"/></svg> its drawing's real proportions
-    vbs = dict(re.findall(r'<symbol id="([\w-]+)" viewBox="([^"]+)"', sprite))
-    def add_vb(m):
-        tag, sid = m.group(1), m.group(2)
-        tag = re.sub(r' viewBox="[^"]*"', "", tag)
-        w, h = vbs[sid].split()[2:]
-        return f'{tag[:-1]} viewBox="0 0 {w} {h}"><use href="#{sid}"/>'
-    html = re.sub(r'(<svg(?![^>]*class="sprite")[^>]*>)<use href="#([\w-]+)"/>', add_vb, html)
-    idx.write_text(html, encoding="utf-8")
+    out = ROOT / "src" / "partials" / "sprite.svg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(sprite, encoding="utf-8")
+    W = (MAP_BOX[2] - MAP_BOX[0]) * MAP_S
+    H = (MAP_BOX[1] - MAP_BOX[3]) * MAP_S
+    pts = {"bohol": geo(124.15, 9.86), "antique": geo(122.0, 11.05)}
+    (ROOT / "src" / "partials" / "map-points.json").write_text(
+        __import__("json").dumps({k: [round(x / W * 100, 2), round(y / H * 100, 2)] for k, (x, y) in pts.items()}), encoding="utf-8")
     print(f"sprite: {len(sprite)/1024:.1f} KB, {len(syms)} symbols")
 
 

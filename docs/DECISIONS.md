@@ -14,3 +14,12 @@ Each entry: what, why, how to undo. Items marked **client** need her sign-off be
    which breaks the PRD's own rule. Default: keep the sample tiers (as instructed) and have the calculator say when retail packs are cheaper.
    Real tiers must fix it. **client**
 8. **PRD path.** The brief expected `docs/PRD.md`; it was at the repo root and has been moved there.
+9. **Front end only, session-based (user's instruction).** No WordPress yet; all state lives in the tab's sessionStorage.
+   The owner view (`admin.html`) stands in for the WooCommerce screens. Decision 1 (wp-env) applies to the later build.
+10. **Known limit: trade tiers are readable in public JS.** A front end cannot hide them. Rendered pages show no trade price
+    to visitors, customers or applicants; the server build closes the gap. **client** should know before any public demo.
+11. **Form errors clear while typing, show on blur only once a field was invalid.** Showing new errors on blur moved the
+    layout under the pointer and swallowed the submit click.
+12. **Owner view links open in the same tab.** sessionStorage is per tab, so a new tab would show the old prices.
+13. **Story and map copy** uses only PRD facts and the live site's "mainly sourced from Bohol and Antique". No farm or family
+    details. **client**

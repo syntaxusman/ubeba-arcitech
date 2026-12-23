@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ube powder · Ubeba</title>
+<meta name="description" content="100% ube powder in 100g, 200g and 300g packs.">
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/shop.css">
+</head>
+<body>
+<!--SPRITE-->
+<!--#include header-->
+<main id="main" class="product">
+  <div class="product-top">
+    <div class="gallery">
+      <div class="photo gallery-photo" data-photo><span>One 100g pouch, front, on cream</span></div>
+      <svg class="art gallery-slice" aria-hidden="true"><use href="#slice-a"/></svg>
+    </div>
+
+    <div class="buy">
+      <h1>Ube powder</h1>
+      <p class="buy-lede">100% ube powder, made from ube grown by local farmers in the Philippines. Sold in 100g pouches.</p>
+
+      <form class="buy-form" data-buy novalidate>
+        <fieldset class="packs">
+          <legend>Choose a pack</legend>
+          <label class="pack-opt"><input type="radio" name="pack" value="100g" checked>
+            <svg class="art stack"><use href="#stack-1"/></svg>
+            <span class="pack-name">100g</span><span class="pack-sub" data-pack-price="100g">£12.99</span></label>
+          <label class="pack-opt"><input type="radio" name="pack" value="200g">
+            <svg class="art stack"><use href="#stack-2"/></svg>
+            <span class="pack-name">200g</span><span class="pack-sub" data-pack-price="200g">£24.99</span></label>
+          <label class="pack-opt"><input type="radio" name="pack" value="300g">
+            <svg class="art stack"><use href="#stack-3"/></svg>
+            <span class="pack-name">300g</span><span class="pack-sub" data-pack-price="300g">£36.99</span></label>
+        </fieldset>
+
+        <div class="price-block">
+          <p class="big-price" data-price>£12.99</p>
+          <p class="price-facts"><span data-contents>1 x 100g pouch</span> · <span data-per>£12.99 per 100g</span> <span class="saving" data-saving hidden></span></p>
+          <p class="sr-only" aria-live="polite" data-price-live></p>
+        </div>
+
+        <p class="stock" data-stock>In stock</p>
+
+        <div class="buy-row">
+          <div class="field qty-field">
+            <label for="qty">Quantity</label>
+            <div class="qty">
+              <button type="button" data-qty="-1" aria-label="One fewer">−</button>
+              <input id="qty" type="text" inputmode="numeric" value="1" aria-describedby="qty-error">
+              <button type="button" data-qty="1" aria-label="One more">+</button>
+            </div>
+          </div>
+          <button class="btn btn-ube add-btn" type="submit" data-add>Add to cart</button>
+        </div>
+        <p class="field-error" id="qty-error" role="alert"></p>
+        <p class="line-total">Total <strong data-total>£12.99</strong></p>
+      </form>
+    </div>
+  </div>
+
+  <section class="facts" aria-label="About the powder">
+    <details open>
+      <summary>How to use it</summary>
+      <p>Whisk 1 to 2 teaspoons with a dash of warm water into a smooth paste. Then stir it into milk for a latte, or into batter, frosting or a smoothie.</p>
+    </details>
+    <details>
+      <summary>Ingredients</summary>
+      <p>Ube (purple yam) powder, 100%. As printed on the pouch.</p>
+    </details>
+    <details>
+      <summary>Storage</summary>
+      <p class="to-confirm">Storage advice from the pouch goes here, once the client confirms the wording.</p>
+    </details>
+    <details>
+      <summary>Delivery</summary>
+      <p class="to-confirm">UK delivery prices and times go here, once the client confirms them. The demo takes no payment.</p>
+    </details>
+  </section>
+
+  <section class="product-recipes" aria-labelledby="pr-title">
+    <h2 id="pr-title">Three ways to start</h2>
+    <div class="pr-grid">
+      <a class="rcard" href="recipe.html?r=ube-latte"><div class="photo"><span>Iced ube latte, close up</span></div><h3>Ube latte</h3><p>5 min · Drinks</p></a>
+      <a class="rcard" href="recipe.html?r=pancakes"><div class="photo"><span>Stack of ube pancakes</span></div><h3>Fluffy ube pancakes</h3><p>20 min · Bakes</p></a>
+      <a class="rcard" href="recipe.html?r=bowls"><div class="photo"><span>Ube smoothie bowl with toppings</span></div><h3>Smoothie and yogurt bowls</h3><p>10 min · Drinks</p></a>
+    </div>
+  </section>
+
+  <div class="sticky-buy on-dark" data-sticky hidden>
+    <div><p class="sticky-name" data-sticky-name>Ube powder, 100g</p><p class="sticky-price" data-sticky-price>£12.99</p></div>
+    <button class="btn btn-mango" type="button" data-sticky-add>Add to cart</button>
+  </div>
+</main>
+<!--#include footer-->
+<!--#include cart-->
+<script type="module" src="assets/js/shop.js"></script>
+</body>
+</html>
