@@ -1,12 +1,23 @@
 // Fixed demo content. Copy marked `approval` needs the client's sign-off.
 
+// Photos from the client's current site (ubeba.co.uk), resized to WebP. Widths available per image.
+export const IMAGES = {
+  pack100: { w: [560, 1000], ratio: [1000, 1500], pos: "50% 62%" },
+  pack200: { w: [720, 1400], ratio: [1400, 933], pos: "50% 55%" },
+  pack300: { w: [720, 1400], ratio: [1400, 933], pos: "50% 55%" },
+  latte: { w: [560, 1000], ratio: [1000, 1000] },
+  cupcakes: { w: [560, 1000], ratio: [1000, 1000] },
+  bowls: { w: [560, 1000], ratio: [1000, 1000] },
+  pancakes: { w: [560, 1000], ratio: [1000, 1000] },
+};
+
 export const PRODUCT = {
   id: "ube-powder",
   name: "Ube powder",
   packs: [
-    { id: "100g", label: "100g", pouches: 1, price: 1299, contents: "1 x 100g pouch", photo: "One 100g pouch, front, on cream" },
-    { id: "200g", label: "200g", pouches: 2, price: 2499, contents: "2 x 100g pouches", photo: "Two 100g pouches side by side" },
-    { id: "300g", label: "300g", pouches: 3, price: 3699, contents: "3 x 100g pouches", photo: "Three 100g pouches, fanned" },
+    { id: "100g", label: "100g", pouches: 1, price: 1299, contents: "1 x 100g pouch", photo: "One 100g pouch, front, on cream", img: "pack100", alt: "A 100g pouch of Ubeba ube powder on a café table" },
+    { id: "200g", label: "200g", pouches: 2, price: 2499, contents: "2 x 100g pouches", photo: "Two 100g pouches side by side", img: "pack200", alt: "Two 100g pouches of Ubeba ube powder with a halved ube and a bowl of powder" },
+    { id: "300g", label: "300g", pouches: 3, price: 3699, contents: "3 x 100g pouches", photo: "Three 100g pouches, fanned", img: "pack300", alt: "Three 100g pouches of Ubeba ube powder with a halved ube and a bowl of powder" },
   ],
 };
 
@@ -24,6 +35,7 @@ export const RECIPES = [
     serves: 1,
     intro: "Hot or iced, with dairy or any plant milk. Make a smooth paste first, so the powder never clumps.",
     photo: "Iced ube latte in a clear glass, layers visible",
+    img: "latte", alt: "Iced ube latte with latte art in a tall glass",
     ingredients: [
       { qty: [1], unit: "cup", item: "milk (skimmed, oat, almond, soy or coconut)" },
       { qty: [1, 2], unit: "tsp", item: "Ubeba ube powder" },
@@ -59,10 +71,10 @@ export const RECIPES = [
     full: true,
   },
   { slug: "marbled-cookies", title: "Marbled cookies", filters: ["Bakes"], time: "Makes 10", intro: "Swirls of ube through a soft vanilla cookie.", photo: "Ube marbled cookies on a tray" },
-  { slug: "cupcakes", title: "Cupcakes with ube frosting", filters: ["Bakes", "Desserts"], time: "Makes 12", intro: "Purple sponge, purple frosting.", photo: "Ube cupcakes with piped frosting" },
+  { slug: "cupcakes", title: "Cupcakes with ube frosting", filters: ["Bakes", "Desserts"], time: "Makes 12", intro: "Purple sponge, purple frosting.", photo: "Ube cupcakes with piped frosting", img: "cupcakes", alt: "Chocolate cupcakes with swirls of purple ube frosting" },
   { slug: "brownies", title: "Ube brownies", filters: ["Bakes", "Desserts"], time: "Makes 16", intro: "A fudgy brownie with an ube twist.", photo: "Cut ube brownies, top view" },
-  { slug: "bowls", title: "Smoothie, açaí and yogurt bowls", filters: ["Drinks"], time: "10 min", intro: "Blend it in, or swirl it through yogurt.", photo: "Ube smoothie bowl with toppings" },
-  { slug: "pancakes", title: "Fluffy ube pancakes", filters: ["Bakes"], time: "20 min", intro: "A purple stack for a slow breakfast.", photo: "Stack of ube pancakes" },
+  { slug: "bowls", title: "Smoothie, açaí and yogurt bowls", filters: ["Drinks"], time: "10 min", intro: "Blend it in, or swirl it through yogurt.", photo: "Ube smoothie bowl with toppings", img: "bowls", alt: "Ube smoothie bowl topped with berries and kiwi" },
+  { slug: "pancakes", title: "Fluffy ube pancakes", filters: ["Bakes"], time: "20 min", intro: "A purple stack for a slow breakfast.", photo: "Stack of ube pancakes", img: "pancakes", alt: "A stack of ube pancakes with syrup" },
 ];
 
 export const SAMPLE_ACCOUNTS = [

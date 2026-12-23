@@ -11,6 +11,8 @@ export async function start() {
   await load("assets/vendor/ScrollTrigger.min.js");
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
+  // Phones: the address bar showing or hiding must not re-measure the pinned story mid-scroll.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   // Light smooth scrolling on desktop pointers only. Phones keep native scroll.
   const desktop = matchMedia("(min-width: 60rem) and (pointer: fine)").matches;
@@ -55,29 +57,26 @@ function story(gsap, ScrollTrigger) {
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
-      trigger: story, start: "top top", end: "+=260%", pin: true, scrub: 0.5, anticipatePin: 1,
-      onUpdate: (st) => setStep(st.progress < 0.36 ? 0 : st.progress < 0.72 ? 1 : 2),
+      trigger: story, start: "top top", end: "bottom bottom", scrub: 0.5,
+      onUpdate: (st) => setStep(st.progress < 0.32 ? 0 : st.progress < 0.68 ? 1 : 2),
     },
   });
   // 1. farm: the ube settles under the soil, the vine sways
   tl.fromTo(q(".farm-ube"), { y: 40 }, { y: -6, duration: 1 }, 0)
     .fromTo(q(".farm-vine"), { rotate: -3 }, { rotate: 2, duration: 1, transformOrigin: "50% 100%" }, 0)
-  // 2. cut to powder
-    .to(scenes[0], { autoAlpha: 0, y: -40, duration: 0.35 }, 1)
-    .fromTo(scenes[1], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.35 }, 1.1)
-    .fromTo(q(".p-fresh"), { x: -80, rotate: -25, opacity: 0 }, { x: 0, rotate: 0, opacity: 1, duration: 0.4 }, 1.25)
-    .fromTo(q(".p-dried-a"), { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3 }, 1.55)
-    .fromTo(q(".p-dried-b"), { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3 }, 1.7)
-    .fromTo(q(".p-crumbs"), { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 1.85)
-    .fromTo(q(".p-powder"), { scaleY: 0.08, opacity: 0.2 }, { scaleY: 1, opacity: 1, duration: 0.45, transformOrigin: "50% 100%" }, 1.95)
+  // 2. cut to powder. One scene fully leaves before the next arrives, so text never overlaps.
+    .to(scenes[0], { autoAlpha: 0, y: -30, duration: 0.25 }, 1)
+    .fromTo(scenes[1], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 1.3)
+    .fromTo(q(".p-fresh"), { x: -60, rotate: -20 }, { x: 0, rotate: 0, duration: 0.4 }, 1.3)
+    .fromTo(q(".p-mid"), { x: -40, y: -20, rotate: -10 }, { x: 0, y: 0, rotate: 12, duration: 0.4 }, 1.45)
+    .fromTo(q(".p-powder"), { scaleY: 0.1 }, { scaleY: 1, duration: 0.5, transformOrigin: "50% 100%" }, 1.6)
   // 3. into the cup
-    .to(scenes[1], { autoAlpha: 0, y: -40, duration: 0.35 }, 2.55)
-    .fromTo(scenes[2], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.35 }, 2.65)
-    .fromTo(q(".k-spoon"), { y: -120, x: -60, rotate: 30 }, { y: 0, x: 0, rotate: 0, duration: 0.45 }, 2.75)
-    .to(q(".k-spoon"), { rotate: -28, duration: 0.25 }, 3.2)
-    .fromTo(q(".k-mug"), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }, 2.7)
-    .to({}, { duration: 0.3 });
-  addEventListener("resize", () => ScrollTrigger.refresh());
+    .to(scenes[1], { autoAlpha: 0, y: -30, duration: 0.25 }, 2.4)
+    .fromTo(scenes[2], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 2.7)
+    .fromTo(q(".k-mug"), { y: 30 }, { y: 0, duration: 0.35 }, 2.7)
+    .fromTo(q(".k-spoon"), { y: -100, x: -50, rotate: 30 }, { y: 0, x: 0, rotate: 0, duration: 0.45 }, 2.8)
+    .to(q(".k-spoon"), { rotate: -28, duration: 0.25 }, 3.25)
+    .to({}, { duration: 0.35 });
 }
 
 function map(gsap) {
@@ -88,8 +87,8 @@ function map(gsap) {
   svg.replaceChildren(...[...sym.childNodes].map((n) => n.cloneNode(true)));
   const isles = svg.querySelectorAll(".isle");
   const pins = document.querySelectorAll(".pin");
-  const tl = gsap.timeline({ scrollTrigger: { trigger: ".map", start: "top 70%", once: true } });
-  tl.from(isles, { y: (i) => 24 + (i % 3) * 14, opacity: 0, duration: 0.8, stagger: 0.05, ease: "power3.out" })
+  const tl = gsap.timeline({ scrollTrigger: { trigger: ".map", start: "top 90%", once: true } });
+  tl.from(isles, { y: (i) => 18 + (i % 3) * 10, opacity: 0, duration: 0.6, stagger: 0.03, ease: "power3.out" })
     .from(pins, { y: -70, opacity: 0, duration: 0.6, stagger: 0.18, ease: "bounce.out" }, "-=0.3");
-  gsap.to(".map-art", { y: -40, ease: "none", scrollTrigger: { trigger: ".map", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.to(".map-art", { y: -24, ease: "none", scrollTrigger: { trigger: ".map", start: "top bottom", end: "bottom top", scrub: true } });
 }

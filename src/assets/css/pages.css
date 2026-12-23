@@ -120,7 +120,7 @@ legend { font: var(--display-weight) 1.5rem/1 var(--font-display); margin-bottom
 .rtile-intro { font-size: 1rem !important; }
 .rtile-n1 .photo { background: var(--lilac-pale); box-shadow: inset 0 0 0 1.6px var(--lilac); }
 .rtile-n2 .photo { border-radius: 50%; }
-.rtile-n3 .photo { background: var(--mango); }
+.rtile-n3 .photo { background: var(--lilac); }
 
 /* recipe page */
 .recipe { max-width: var(--max); margin-inline: auto; padding: var(--s6) var(--margin) var(--s9); }
@@ -175,7 +175,8 @@ legend { font: var(--display-weight) 1.5rem/1 var(--font-display); margin-bottom
 /* owner view */
 .page-admin { background: #fcf7ff; }
 .adm-header { display: flex; align-items: center; gap: var(--s4); padding: var(--s3) var(--margin); background: var(--ube); color: var(--cream); }
-.adm-header .wordmark { margin-right: 0; color: var(--cream); }
+.adm-header .logo { margin-right: 0; }
+.adm-header .logo img { width: 2.75rem; height: 2.75rem; }
 .adm-who { margin-right: auto; color: var(--lilac); font-weight: 700; }
 .adm-header :focus-visible { outline-color: var(--mango); }
 .adm-shell { display: grid; max-width: var(--max); margin-inline: auto; }
@@ -256,6 +257,10 @@ legend { font: var(--display-weight) 1.5rem/1 var(--font-display); margin-bottom
   .rtile { grid-column: span 3; }
   .rtile-lead { grid-column: 1 / 7; grid-row: span 2; }
   .rtile-n1, .rtile-n3 { margin-top: var(--s7); }
+  /* a sixth recipe would sit alone on its row: make it a wide feature instead */
+  .rtile:nth-child(6):last-child { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s6); align-items: center; margin-top: var(--s4); }
+  .rtile:nth-child(6):last-child .rtile-img, .rtile:nth-child(6):last-child .photo { aspect-ratio: 16 / 9; }
+  .rtile:nth-child(6):last-child h2 { font-size: var(--h3); }
   .r-head { grid-template-columns: 5fr 7fr; align-items: center; }
   .r-body { grid-template-columns: 5fr 7fr; gap: var(--s6) var(--s8); }
   .r-addons { grid-column: 1 / -1; }
@@ -277,3 +282,4 @@ legend { font: var(--display-weight) 1.5rem/1 var(--font-display); margin-bottom
   .steps input { display: none; }
   .steps label { grid-template-columns: 2rem 1fr; padding: .3rem 0; }
 }
+.inv-logo { width: 4.5rem; height: 4.5rem; margin-bottom: var(--s3); }

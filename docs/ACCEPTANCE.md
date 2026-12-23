@@ -25,16 +25,16 @@ staging host are marked **Not yet**, with what is needed.
 
 | Check | Target | Result | Proof |
 | --- | --- | --- | --- |
-| LCP, mobile | ≤ 2.5 s | Pass | Lighthouse 12 mobile, simulated throttling: home 2.4 s, shop 1.7 s, wholesale 1.8 s, recipes 1.8 s, recipe 2.0 s. |
-| INP | ≤ 200 ms | **Not measured** | INP needs real use. Lab stand-in: total blocking time 120 ms home, 80 ms shop. |
-| CLS | ≤ 0.1 | Pass | 0 on all five pages. |
-| Hero image, mobile | ≤ 200 KB | Pass for now | No photo yet. The hero art is inline SVG inside the 37 KB page. Re-check when the real photo arrives. |
+| LCP, mobile | ≤ 2.5 s | Pass (at the limit on home) | Lighthouse 12 mobile, simulated throttling, after the real photos went in: home 2.5 s, shop 2.2 s, recipes 2.2 s. Performance 96 / 98 / 98. |
+| INP | ≤ 200 ms | **Not measured** | INP needs real use. Lab stand-in: total blocking time 130 ms home, 110 ms shop, 70 ms recipes. |
+| CLS | ≤ 0.1 | Pass | Lighthouse 0 on load. While scrolling the whole homepage with motion on: 0.0000 at 1440 and 390 (`python tests/scroll.py`). |
+| Hero image, mobile | ≤ 200 KB | Pass | Real pack photo, WebP: 33 KB at 640 px (phones), 49 KB at 847 px. |
 | Theme and motion code, homepage | ≤ 150 KB compressed | Pass | 95.1 KB gzipped (HTML with inline CSS and SVG 37.0, own JS 12.9, GSAP + ScrollTrigger 45.3). Desktop adds Lenis 6.8 KB = 101.9 KB. Fonts not counted. |
 | Accessibility | WCAG 2.2 AA | Pass (automated) | axe-core 4.14.1: 0 violations on 17 views at 390 and 1440 (`python tests/a11y.py`). Lighthouse accessibility 100 on all five pages. A screen reader pass by a person has not been done. |
 | Tap targets | ≥ 44 × 44 px | Pass | e2e measures every homepage control (inline text links excepted). |
 | Every task works by keyboard, with a visible focus outline | Pass | `python tests/keyboard.py`: every Tab stop on shop, wholesale (trade) and recipe has a visible ring. A 300g pack was chosen with the arrow keys, added with Enter; focus moved into the cart; Escape closed it. The phone menu closes with Escape (e2e). |
 | Price and calculator changes are announced | Pass | Live region reads "300g pack, 3 x 100g pouches, £36.99, £12.33 per 100g…" on the shop and "11 units: £128.60 total, 10% off, £11.69 per unit. Sample pricing." in the calculator. |
-| Scrolling is never locked or taken over | Pass | The story is pinned and scrubbed by the scroll position; it never moves the page by itself. Lenis runs only on desktop with a fine pointer (e2e: none on phones). The page stops scrolling only while the cart or menu is open. |
+| Scrolling is never locked or taken over | Pass | `tests/scroll.py`: no backwards steps, no jumps, page height constant while scrolling. The story stage is CSS sticky and scrubbed by the scroll position; it never moves the page by itself. Lenis runs only on desktop with a fine pointer (e2e: none on phones). The page stops scrolling only while the cart or menu is open. |
 
 Lighthouse best practices: 100 on home and shop. SEO scores 60 because the pages are set to `noindex`, as required.
 

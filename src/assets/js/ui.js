@@ -1,6 +1,7 @@
 // Shared UI: header, menu, side cart, live announcer, rolling price, art helper.
 import * as store from "./store.js";
 import { formatGBP } from "./pricing.js";
+import { IMAGES } from "./data.js";
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -8,6 +9,16 @@ export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)"
 export const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /** <svg> for a sprite symbol, with its real proportions. */
+// Responsive <img> for a photo in IMAGES. Falls back to a labelled brand-colour block when there is no photo.
+export function photo(name, alt, { sizes = "(min-width: 60rem) 40vw, 90vw", cls = "", eager = false, label = "" } = {}) {
+  const im = name && IMAGES[name];
+  if (!im) return `<div class="photo ${cls}"><span>${escHtml(label || alt || "")}</span></div>`;
+  const set = im.w.map((w) => `assets/img/${name}-${w}.webp ${w}w`).join(", ");
+  const [w, h] = im.ratio;
+  return `<img class="${cls}" src="assets/img/${name}-${im.w[im.w.length - 1]}.webp" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${escHtml(alt || "")}"${im.pos ? ` style="object-position:${im.pos}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+}
+const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
 export function art(id, cls = "art") {
   const vb = document.getElementById(id)?.getAttribute("viewBox")?.split(" ") || [0, 0, 100, 100];
   return `<svg class="${cls}" aria-hidden="true" focusable="false" viewBox="0 0 ${vb[2]} ${vb[3]}"><use href="#${id}"/></svg>`;
@@ -135,7 +146,7 @@ export function renderCart() {
   $("#cart .cart-foot").hidden = false;
   body.innerHTML = `<ul class="cart-lines">${c.lines.map((l, i) => `
     <li class="cart-line">
-      <div class="cart-thumb">${art(l.kind === "trade" ? "stack-3" : `stack-${store.pack(l.pack).pouches}`, "art")}</div>
+      <div class="cart-thumb">${photo(l.kind === "trade" ? "pack300" : store.pack(l.pack).img, "", { sizes: "4rem" })}</div>
       <div class="cart-info">
         <p class="cart-name">${esc(l.label)}</p>
         <p class="cart-meta">${l.kind === "trade" ? `Trade price, ${l.discount}% off · Sample pricing` : esc(l.contents)}</p>

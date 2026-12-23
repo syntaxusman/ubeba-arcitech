@@ -38,7 +38,11 @@ function render(announce = false) {
   const sv = $("[data-saving]");
   sv.hidden = saving <= 0;
   sv.textContent = saving > 0 ? `Save ${formatGBP(saving)} against single pouches` : "";
-  $("[data-photo] span").textContent = p.photo;
+  const fig = $("[data-photo]");
+  if (fig.dataset.pack !== p.id) {
+    fig.dataset.pack = p.id;
+    fig.innerHTML = ui.photo(p.img, p.alt, { sizes: "(min-width: 60rem) 44vw, 90vw", eager: true, label: p.photo });
+  }
   $("[data-total]").textContent = formatGBP(p.price * n);
   $("[data-sticky-name]").textContent = `Ube powder, ${p.label}${n > 1 ? ` x ${n}` : ""}`;
   $("[data-sticky-price]").textContent = formatGBP(p.price * n);

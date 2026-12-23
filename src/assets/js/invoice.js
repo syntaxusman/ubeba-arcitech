@@ -15,7 +15,7 @@ if (!o) {
   box.innerHTML = `
     <div class="inv-bar no-print"><a href="admin.html#orders/${o.id}">Back to order</a><button class="btn btn-ube" type="button" onclick="print()">Save as PDF</button></div>
     <header class="inv-head">
-      <div><p class="wordmark">ubeba</p><p>Ubeba Limited<br>Edinburgh, United Kingdom<br>hello@ubeba.co.uk</p></div>
+      <div><img class="inv-logo" src="assets/img/logo-192.png" width="96" height="96" alt="Ubeba"><p>Ubeba<br><span data-approval="client">Company name, address and VAT number to confirm</span><br>hello@ubeba.co.uk</p></div>
       <div class="inv-title"><h1>Invoice</h1><p>Invoice no. INV-${o.id}<br>Order #${o.id}<br>Date ${new Date(o.created).toLocaleDateString("en-GB")}</p></div>
     </header>
     <section class="inv-to"><h2>Bill to</h2><p>${esc(o.customer)}<br>${esc(o.email)}<br>${esc(o.address)}</p></section>

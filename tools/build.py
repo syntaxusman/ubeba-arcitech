@@ -84,7 +84,7 @@ def build():
         html = re.sub(r"<!--uses: [^>]*-->\n?", "", html)
         html = add_viewbox(html)
         html = inline_css(html)
-        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">', 1)
+        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<link rel="icon" href="assets/img/logo-96.png" type="image/png">\n<link rel="apple-touch-icon" href="assets/img/logo-192.png">', 1)
         html = html.replace('url("assets/fonts/', 'url("/assets/fonts/') if page.name == "404.html" else html
         if page.name == "404.html":
             # served at any depth, so every link must start at the site root

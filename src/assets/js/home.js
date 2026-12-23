@@ -7,8 +7,17 @@ const { $, $$ } = ui;
 
 // Pack picker tile: adds to cart without leaving the page.
 const form = $("[data-quick-add]");
+const pickImg = $("[data-pick-img]");
+function showPhoto(id) {
+  const src = `assets/img/pack${id.replace("g", "")}-${id === "100g" ? 560 : 720}.webp`;
+  if (!pickImg || pickImg.getAttribute("src") === src) return;
+  pickImg.classList.add("is-swapping");
+  const next = new Image(); next.src = src;
+  next.decode().catch(() => {}).then(() => { pickImg.src = src; pickImg.classList.remove("is-swapping"); });
+}
 function showPack() {
   const p = store.pack(new FormData(form).get("pack"));
+  showPhoto(p.id);
   const single = store.pack("100g").price;
   ui.rollPrice($("[data-price]", form), p.price);
   const per = Math.round(p.price / p.pouches);

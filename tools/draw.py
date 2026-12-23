@@ -99,16 +99,11 @@ def hatch(cx, cy, ang, count=3, length=10, gap=4.5):
 
 
 def skin_marks(cx, cy, up):
-    """Loose curved scratches that follow the body, like the pack drawing."""
-    out = []
-    n = R.choice((1, 2, 2, 3))
-    for i in range(n):
-        L = R.uniform(14, 26)
-        x0 = cx + R.uniform(-6, 6) + i * R.uniform(5, 9)
-        y0 = cy + i * up * R.uniform(3, 6)
-        sag = up * R.uniform(3, 7)
-        out.append(ln(f"M{f(x0)} {f(y0)}Q{f(x0 + L * 0.5)} {f(y0 - sag)} {f(x0 + L)} {f(y0 + R.uniform(-2, 2))}"))
-    return "".join(out)
+    """One long, shallow scratch that follows the body, like the pack drawing. Never paired, so it never reads as a face."""
+    L = R.uniform(30, 48)
+    x0 = cx - L / 2
+    sag = up * R.uniform(1.5, 3.5)
+    return ln(f"M{f(x0)} {f(cy)}Q{f(x0 + L * 0.5)} {f(cy - sag)} {f(x0 + L)} {f(cy + R.uniform(-1.5, 1.5))}")
 
 
 def inside(pt, poly):
@@ -190,20 +185,13 @@ def cut_ube():
     out.append(ln(sketch(inner, 1.5)))
     out.append(stipple(ellipse_pts(fx + 2, fy, rx * 0.66, ry * 0.72, n=12, wob=0), 22, (2, 4)))
     # skin marks: clusters of short strokes following the body
-    for t in (0.18, 0.31, 0.47, 0.6, 0.74, 0.86):
+    for t in (0.22, 0.45, 0.68, 0.84):
         i = int(t * (len(top) - 1))
         x, yt = top[i]
         yb = bot[i][1]
         side = R.choice((0.22, 0.3, 0.72, 0.8))
         y = yt + (yb - yt) * side
         out.append(skin_marks(x + R.uniform(-8, 8), y, 1 if side < 0.5 else -1))
-    # eyes
-    for t, side in ((0.4, 0.55), (0.68, 0.4), (0.9, 0.6)):
-        i = int(t * (len(top) - 1))
-        x = top[i][0]
-        y = top[i][1] + (bot[i][1] - top[i][1]) * side
-        out.append(ln(sketch(ellipse_pts(x, y, 6, 3.2, a=R.uniform(-0.4, 0.4), n=7, wob=0.08), 0.8)))
-        out.append(tick(x + 9, y - 4, 5, 0.8))
     xs = [p[0] for p in fill_pts]
     ys = [p[1] for p in fill_pts]
     return out, (min(xs) - 12, min(ys) - 12, max(xs) - min(xs) + 90, max(ys) - min(ys) + 40)
@@ -431,17 +419,12 @@ def whole_ube():
     body = top + list(reversed(bot))
     out = [offset(fill(cr_closed(body)))]
     out.append(ln(sketch(body, 2.2)))
-    for t in (0.14, 0.27, 0.41, 0.55, 0.69, 0.82):
+    for t in (0.2, 0.42, 0.63, 0.8):
         i = int(t * (len(top) - 1))
         x, yt = top[i]
         yb = bot[i][1]
         side = R.choice((0.22, 0.3, 0.72, 0.8))
         out.append(skin_marks(x + R.uniform(-8, 8), yt + (yb - yt) * side, 1 if side < 0.5 else -1))
-    for t, side in ((0.33, 0.5), (0.6, 0.38), (0.77, 0.62)):
-        i = int(t * (len(top) - 1))
-        x = top[i][0]
-        y = top[i][1] + (bot[i][1] - top[i][1]) * side
-        out.append(ln(sketch(ellipse_pts(x, y, 6, 3.2, a=R.uniform(-0.4, 0.4), n=7, wob=0.08), 0.8)))
     for x0, y0, d in ((L * 0.99, -2, 1), (L * 0.015, 0, -1)):
         out.append(ln(cr_open([(x0, y0), (x0 + d * 20, y0 + 6), (x0 + d * 38, y0 + 1), (x0 + d * 54, y0 + 9)])))
     xs = [p[0] for p in body]; ys = [p[1] for p in body]

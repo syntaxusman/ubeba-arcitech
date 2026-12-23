@@ -23,3 +23,15 @@ Each entry: what, why, how to undo. Items marked **client** need her sign-off be
 12. **Owner view links open in the same tab.** sessionStorage is per tab, so a new tab would show the old prices.
 13. **Story and map copy** uses only PRD facts and the live site's "mainly sourced from Bohol and Antique". No farm or family
     details. **client**
+14. **Logo and photos now come from the client's live site** (user's instruction, 23 Dec 2026; replaces decision 4 for these
+    images). Taken from the public Wix image host: logo, hero (pouch with latte), the three pack photos, and the latte, cupcake,
+    bowl and pancake recipe photos. Resized to WebP in `src/assets/img/`. Not used: the "Why Ubeba" image (file name says it was
+    made with ChatGPT, so it would need a "Concept image" label), the brownie photo (Wix stock library, licensed for Wix sites
+    only), and the customer posts (no permission on record). Marbled cookies and brownies keep labelled placeholders.
+    **client**: which of these photos are AI-made? The PRD asks for those to be labelled "Concept image".
+15. **Customer posts section left out** until each person gives permission. Four empty "Credit: @handle" boxes read as a template.
+16. **Story stage uses CSS sticky, not GSAP pinning.** JS pinning switched the section to fixed position and back, which jumped
+    about 70px and scored 1.6 to 2.0 layout shift while scrolling. Sticky scores 0 and never jumps (`tests/scroll.py`).
+17. **Header keeps one height.** It used to shrink its padding on scroll, which moved the whole page up by 28px mid-scroll.
+    Now only the logo scales down.
+18. **Invoice company details are a marked placeholder** ("to confirm"). The earlier "Ubeba Limited, Edinburgh" had no source.

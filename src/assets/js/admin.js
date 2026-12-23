@@ -242,7 +242,7 @@ function recipes() {
       <div class="field">
         <label for="rphoto">Photo</label>
         <div class="photo-edit">
-          ${r.photoData ? `<img src="${r.photoData}" alt="Current photo" class="thumb">` : `<div class="photo thumb"><span>${esc(r.photo)}</span></div>`}
+          ${r.photoData ? `<img src="${r.photoData}" alt="Current photo" class="thumb">` : ui.photo(r.img, "Current photo", { cls: "thumb", sizes: "9rem", label: r.photo })}
           <input id="rphoto" type="file" accept="image/jpeg,image/png,image/webp">
         </div>
         <p class="hint">JPEG, PNG or WebP. We shrink it for the web.</p>

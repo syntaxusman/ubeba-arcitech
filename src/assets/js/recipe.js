@@ -14,7 +14,7 @@ if (!r) {
   document.title = `${r.title} · Ubeba`;
   box.innerHTML = `
     <div class="wrap r-stub">
-      <div class="photo r-photo"><span>${esc(r.photo)}</span></div>
+      ${ui.photo(r.img, r.alt, { cls: "r-photo r-img", eager: true, label: r.photo })}
       <div>
         <p class="r-meta">${esc(r.time)} · ${r.filters.map(esc).join(", ")}</p>
         <h1>${esc(r.title)}</h1>
@@ -37,7 +37,7 @@ if (!r) {
           <p class="r-intro">${esc(r.intro)}</p>
           <a class="btn btn-ube" href="shop.html">Shop the ube</a>
         </div>
-        ${r.photoData ? `<img class="r-photo r-img" src="${r.photoData}" alt="${esc(r.title)}">` : `<div class="photo r-photo"><span>${esc(r.photo)}</span></div>`}
+        ${r.photoData ? `<img class="r-photo r-img" src="${r.photoData}" alt="${esc(r.title)}">` : ui.photo(r.img, r.alt, { cls: "r-photo r-img", eager: true, label: r.photo })}
         <svg class="art r-art" aria-hidden="true" viewBox="0 0 10 10"><use href="#whisk"/></svg>
       </header>
 

@@ -51,6 +51,8 @@ pip install playwright && python -m playwright install chromium
 python tests/e2e.py            # 50 end-to-end checks against the PRD acceptance list
 python tests/a11y.py           # axe-core on 17 views at 390 px and 1440 px
 python tests/keyboard.py       # keyboard-only pass, focus ring on every stop
+python tests/walkthrough.py    # the owner video script, step by step
+python tests/scroll.py         # wheel through the homepage: no jumps, no layout shift
 python tools/motion_test.py    # frame timing with CPU throttling
 python tools/shoot.py          # screenshots at 390 and 1440 into shots/
 ```
@@ -63,6 +65,7 @@ Results and proof are in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md).
 - `src/assets/css/tokens.css` holds every colour, type size and space. The heading font is one token, `--font-display`.
 - `src/assets/js/pricing.js` is the only place prices are worked out: whole pence, rounded once on the line total.
 - `src/assets/js/store.js` is the session "database". In the full build this becomes WooCommerce plus two small plugins.
+- `src/assets/img/` holds the logo and photos from the client's current site, as WebP.
 - `tools/build.py` assembles the pages into `site/`. `tools/draw.py` generates the line drawings (seeded, so repeatable).
 - Motion: GSAP and ScrollTrigger on the homepage story, Lenis smooth scroll on desktop mouse and trackpad only.
   Motion loads last and only without reduced motion. If it fails to load the page still works.
